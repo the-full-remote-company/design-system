@@ -4,6 +4,41 @@ All notable changes to this repo. Each package also carries its own
 version in `package.json` and in `STATE.md`; this file is the human-
 readable narrative across all of them.
 
+## 1.3.3 — 2026-12-03
+
+Release 3 of the consumer-driven fix series (`tfrc-design-system.sonnet.md`).
+No visual changes. No breaking changes.
+
+### `@tfrc/foundation` 1.2.0
+
+- **Changed** (DS-2B) `meridian.css`: the four gain/loss tokens and six
+  `--product-*` tokens are now marked `DEPRECATED in foundation 1.2.0,
+  removed in 2.0.0 — owned by @tfrc/product`. Values unchanged; both
+  definitions (here and in product's `tokens.css` since Release 2) are
+  identical, so consumers see no change.
+- **Added** (DS-7) `tfrc-verify` PRIMITIVE_TOKEN warning: a consumer source
+  file containing `var(--ramp-…)` or `var(--product-…)` now triggers a
+  clearly-labelled `[PRIMITIVE_TOKEN]` warning. Exit code is **unchanged**
+  (0 when no other violations); the check becomes an error in foundation 2.0.0.
+  `var(--theme-…)`, `var(--space-…)`, `var(--ease-…)`, and all CONTRACT.md
+  tokens are unaffected. The `tfrc-allow-raw:` escape hatch suppresses it.
+  New fixture: `consumer-primitive-token` (exit 0, `[PRIMITIVE_TOKEN]` warned).
+- **Removed** (DS-10) the empty `.dark {}` placeholder block from `meridian.css`.
+  The block contained only a comment and no CSS declarations; removing it changes
+  no computed styles. Dark mode is recorded as "planned, not scheduled" in
+  `STATE.md`.
+
+### `@tfrc/foundation` — `tfrc-verify` rules_enforced update
+
+`STATE.md` now lists `PRIMITIVE_TOKEN` in `rules_enforced`, with the note that
+it is a warning (exit 0) in 1.2.0 and will become an error in 2.0.0.
+
+### `@tfrc/product` 1.2.1
+
+Pin bumped `@tfrc/foundation` from `1.1.1` to `1.2.0`. No product source changes.
+
+---
+
 ## 1.3.2 — 2026-12-03
 
 Release 2 of the consumer-driven fix series (`tfrc-design-system.sonnet.md`).

@@ -94,6 +94,15 @@ const cases = [
     expectCodes: ["MIXED_DIALECT"],
     why: "a CDN link that loads @tfrc/marketing is a genuine dialect reference and must still trigger MIXED_DIALECT after DS-3 (DS-3 true-positive preservation)",
   },
+  // DS-7 fixture: primitive-token use is a warning (exit 0), not an error.
+  {
+    fixture: "consumer-primitive-token",
+    expectExit: 0,
+    expectCodes: ["PRIMITIVE_TOKEN"],
+    forbidCodes: ["MIXED_DIALECT", "RAW_VALUE", "VERSION_PIN"],
+    why: "var(--product-capital) is a primitive token — PRIMITIVE_TOKEN warning must appear, exit must be 0 (not an error until foundation 2.0.0); var(--theme-product-hue) in the same file must NOT produce a second warning (DS-7)",
+    primitiveTokenWarnCount: 1,  // exactly one [PRIMITIVE_TOKEN] line in output
+  },
 ];
 
 let failures = 0;
@@ -112,6 +121,12 @@ for (const c of cases) {
   }
   for (const code of c.forbidCodes || []) {
     if (output.includes(`[${code}]`)) problems.push(`unexpected violation code ${code} in output`);
+  }
+  if (c.primitiveTokenWarnCount !== undefined) {
+    const actual = (output.match(/\[PRIMITIVE_TOKEN\]/g) || []).length;
+    if (actual !== c.primitiveTokenWarnCount) {
+      problems.push(`expected exactly ${c.primitiveTokenWarnCount} [PRIMITIVE_TOKEN] in output, got ${actual}`);
+    }
   }
 
   if (problems.length) {

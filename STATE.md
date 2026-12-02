@@ -10,8 +10,8 @@ same commit. This file drifting out of sync with reality is the single
 fastest way this repo becomes unmaintainable for the next agent.
 
 ```yaml
-repo_version: 1.3.2
-last_updated: 2026-12-03  # 1.3.2
+repo_version: 1.3.3
+last_updated: 2026-12-03  # 1.3.3
 status: All three packages are LIVE on npm, published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
@@ -54,12 +54,11 @@ spec_driven_development:
                              # `specify` CLI against this repo
 
 packages:                     # renamed 2026-08-08 by decisions/0008.md.
-  "@tfrc/foundation": 1.1.1   # v1.3.1: DS-3 MIXED_DIALECT fix; DS-4 bin
-  "@tfrc/marketing":  1.1.0   # exports entry. v1.1.0: cascade layers
-  "@tfrc/product":    1.2.0   # (decisions/0010.md). v1.3.2: DS-1/2A/4/5/6/9/10:
-                              # tokenise components, .table/.dialog, field
-                              # extended to select/textarea, product hues
-                              # owned by product, shim bin, font docs.
+  "@tfrc/foundation": 1.2.0   # v1.3.3: DS-2B deprecation comments in
+  "@tfrc/marketing":  1.1.0   # meridian.css; DS-7 PRIMITIVE_TOKEN warning
+  "@tfrc/product":    1.2.1   # rule; DS-10 .dark placeholder removed.
+                              # v1.1.1: DS-3/4. v1.1.0: cascade layers.
+                              # @tfrc/product 1.2.1 pin bumped to 1.2.0.
                               # Prior to this, all three were at 1.0.4,
                               # published via OIDC with Publishing access
                               # fully locked down (tokens disallowed at the
@@ -124,6 +123,8 @@ consumer_verification:          # the half of governance that runs OUTSIDE
     - RESERVED_REDEFINE   # consumer redefines them    (Article V)
     - RESERVED_HUE        # raw oklch in reserved band (Article V)
     - RAW_VALUE           # any raw color literal      (Article IV)
+    - PRIMITIVE_TOKEN     # var(--ramp-*) or var(--product-*) in consumer (DS-7)
+                          # WARNING in foundation 1.2.0 (exit 0); ERROR in 2.0.0
     - VERSION_PIN         # non-exact @tfrc/* dep      (specs/002 FR-002)
     - NO_MANIFEST         # no package.json to read    (precondition)
     - NO_DIALECT          # neither dialect present    (precondition)
@@ -194,7 +195,7 @@ resolved_risks:
     CHANGELOG.md's 1.2.3–1.2.7 entries and specs/002 tasks.md's T028 for
     the full narrative.
 
-known_gaps_for_v1.3:             # intentionally out of scope, not
+known_gaps:                      # intentionally out of scope, not
                                  # forgotten. Don't silently re-decide these —
                                  # open an ADR first if you're tackling one.
   - packages are published (T026 done, 2026-08-30) but FR-001 is still
@@ -207,6 +208,10 @@ known_gaps_for_v1.3:             # intentionally out of scope, not
   - no build tooling wired (no actual `pnpm install` has been run — this
     repo has never left this container with node_modules present)
   - no visual regression / contrast CI check, only static grep-based lint
+  - Dark semantic layer: planned, not scheduled. The empty .dark {} placeholder
+    was removed from meridian.css in foundation 1.2.0. A real dark mode requires
+    semantic token overrides in each package's tokens.css — open an ADR before
+    starting.
   - no real estate theme yet (packages/product/src/themes/estate.css does
     not exist)
   - NO PATH FOR A NATIVE CLIENT. @tfrc/product ships CSS; a native runtime

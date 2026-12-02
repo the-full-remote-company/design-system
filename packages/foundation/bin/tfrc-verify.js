@@ -123,10 +123,15 @@ if (!fs.existsSync(ROOT) || !fs.statSync(ROOT).isDirectory()) {
 }
 
 const violations = [];
+const warnings = [];
 const allowances = [];
 
 function violation(code, file, line, message) {
   violations.push({ code, file, line, message });
+}
+
+function warn(code, file, line, message) {
+  warnings.push({ code, file, line, message });
 }
 
 function walk(dir, out = []) {
@@ -201,6 +206,13 @@ const OKLCH_LITERAL = /\boklch\(\s*([0-9.]+%?)\s+([0-9.]+%?)\s+([0-9.]+)/g;
 // layer) — only the statement form can list `utilities` before
 // `components`/`base` in a single line, so only that form is checked here.
 const LAYER_STATEMENT = /@layer\s+([a-zA-Z0-9_-]+(?:\s*,\s*[a-zA-Z0-9_-]+)+)\s*;/g;
+
+// DS-7: primitive palette tokens that consumers should never reference directly.
+// Use a semantic token from CONTRACT.md instead. `--ramp-*` names are internal
+// to the foundation palette; `--product-*` names are owned by @tfrc/product, not
+// part of the shared public contract. Direct use is fragile across major releases.
+// Warning in foundation 1.2.0 (exit code unchanged); error in foundation 2.0.0.
+const PRIMITIVE_TOKEN_USE = /var\(\s*--(ramp|product)-[a-zA-Z0-9_-]+/;
 
 // DS-3: a source-level marketing reference is only counted when @tfrc/marketing
 // appears in a genuine import/load context — not in comments, pattern strings,
@@ -306,6 +318,22 @@ for (const file of files) {
         );
       }
     }
+
+    /* --- Check 6: primitive token use (DS-7) --- */
+    const primitiveMatch = line.match(PRIMITIVE_TOKEN_USE);
+    if (primitiveMatch) {
+      if (allowed) {
+        allowances.push({ rel, lineNo, value: primitiveMatch[0].trim() });
+      } else {
+        warn(
+          "PRIMITIVE_TOKEN",
+          rel,
+          lineNo,
+          `${primitiveMatch[0].trim()}…) references a primitive palette token — ` +
+          `use a semantic token from CONTRACT.md instead. This becomes an error in @tfrc/foundation 2.0.0.`
+        );
+      }
+    }
   }
 }
 
@@ -384,6 +412,16 @@ if (allowances.length) {
   for (const a of allowances) console.log(`    ${a.rel}:${a.lineNo}  ${a.value}`);
   console.log("  Allowed, but counted. Each one is a value the shared language does not cover.");
   console.log("");
+}
+
+if (warnings.length) {
+  console.warn(`! ${warnings.length} warning${warnings.length === 1 ? "" : "s"} (exit code unchanged — becomes an error in @tfrc/foundation 2.0.0):\n`);
+  for (const w of warnings) {
+    const loc = w.line ? `${w.file}:${w.line}` : w.file;
+    console.warn(`  [${w.code}] ${loc}`);
+    console.warn(`      ${w.message}`);
+  }
+  console.warn("");
 }
 
 if (violations.length) {

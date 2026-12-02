@@ -1,6 +1,6 @@
 {
   "name": "@tfrc/product",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "MIT",
   "description": "The product dialect of the visual language — application UI. Mobile-first, 11 component families, 44px touch floor. A deliberately small set (button, field, pill, amount, list, row, balance, segmented control, tabs, table, dialog) that products theme over and extend locally; they do not fork it. Never imports from @tfrc/marketing.",
   "keywords": ["design-system", "design-tokens", "css", "tailwind", "product-ui"],
@@ -21,7 +21,7 @@
   },
   "files": ["src", "bin", "README.md"],
   "dependencies": {
-    "@tfrc/foundation": "1.1.1"
+    "@tfrc/foundation": "1.2.0"
   },
   "publishConfig": {
     "access": "public",

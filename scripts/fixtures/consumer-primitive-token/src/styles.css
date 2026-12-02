@@ -1,0 +1,5 @@
+/* WRONG: direct palette token — tfrc-verify will warn */
+.accent-bar { background: var(--product-capital); }
+
+/* OK: theme token — public surface, no warning expected */
+.product-badge { color: var(--theme-product-hue); }

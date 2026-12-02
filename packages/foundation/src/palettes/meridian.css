@@ -46,24 +46,19 @@
   --ramp-support-800: oklch(0.398 0.086 60);
   --ramp-support-900: oklch(0.320 0.068 58);
 
-  /* Reserved market-direction colors. @tfrc/product only — never @tfrc/marketing.
-     See decisions/0002-reserved-hues-for-financial-semantics.md. */
+  /* DEPRECATED in foundation 1.2.0, removed in 2.0.0 — owned by @tfrc/product.
+     Use the definitions in packages/product/src/tokens.css instead. */
   --color-gain:      oklch(0.510 0.120 150);
   --color-gain-tint: oklch(0.945 0.045 150);
   --color-loss:      oklch(0.530 0.190 25);
   --color-loss-tint: oklch(0.940 0.040 25);
 
-  /* Product spectrum — @tfrc/product only. Constant L/C, hue varies.
-     See decisions/0005-product-spectrum-hue-ceiling.md before adding one. */
+  /* DEPRECATED in foundation 1.2.0, removed in 2.0.0 — owned by @tfrc/product.
+     Use the definitions in packages/product/src/tokens.css instead. */
   --product-capital: oklch(0.545 0.185 275);
   --product-estate:  oklch(0.590 0.130 65);
   --product-lending: oklch(0.545 0.100 195);
   --product-insight: oklch(0.560 0.150 235);
   --product-legal:   oklch(0.545 0.200 305);
   --product-market:  oklch(0.560 0.185 340);
-}
-
-.dark {
-  /* Ramps don't change in dark mode — only the semantic layer in each
-     consuming package's tokens.css does. Nothing to override here. */
 }
