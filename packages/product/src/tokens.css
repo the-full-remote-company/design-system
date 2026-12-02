@@ -45,6 +45,16 @@
   --color-loss:      oklch(0.530 0.190 25);
   --color-loss-tint: oklch(0.940 0.040 25);
 
+  /* Portfolio product spectrum — owned by this package. See decisions/0005.md.
+     Identical values to meridian.css until DS-2 part B (Release 3) deprecates
+     those copies in foundation. */
+  --product-capital: oklch(0.545 0.185 275);
+  --product-estate:  oklch(0.590 0.130 65);
+  --product-lending: oklch(0.545 0.100 195);
+  --product-insight: oklch(0.560 0.150 235);
+  --product-legal:   oklch(0.545 0.200 305);
+  --product-market:  oklch(0.560 0.185 340);
+
   /* ---- product-only scale: this is most of the divergence ---- */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-ui:      "IBM Plex Sans", system-ui, -apple-system, sans-serif;
@@ -69,4 +79,21 @@
 
   --safe-top:    env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Translucent accent-fg overlays for borders and hover fills on an accent
+     surface (e.g. a top bar). Product-only — not part of CONTRACT.md. */
+  --color-accent-fg-line:       oklch(1 0 0 / 0.30);
+  --color-accent-fg-line-hover: oklch(1 0 0 / 0.50);
+  --color-accent-fg-hover-bg:   oklch(1 0 0 / 0.12);
+
+  /* Dialog backdrop — ramp-neutral-950 at 40% opacity. Product-only. */
+  --color-scrim: oklch(0.166 0.024 270 / 0.40);
+
+  /* Component dimensions — tokenised from literal values in components.css. */
+  --radius-xs:       0.375rem;   /* pill border-radius */
+  --radius-icon:     0.625rem;   /* row icon tile corner */
+  --size-icon:       2rem;       /* row icon tile side */
+  --size-control-sm: 2.25rem;    /* segmented-control segment min-height */
+  --step-2xs:        0.625rem;   /* tab bar label font-size (below --step-xs) */
+  --step-xl:         2rem;       /* balance figure font-size (above --step-lg) */
 }

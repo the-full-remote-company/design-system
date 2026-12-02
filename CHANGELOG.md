@@ -4,6 +4,50 @@ All notable changes to this repo. Each package also carries its own
 version in `package.json` and in `STATE.md`; this file is the human-
 readable narrative across all of them.
 
+## 1.3.2 — 2026-12-03
+
+Release 2 of the consumer-driven fix series (`tfrc-design-system.sonnet.md`).
+`@tfrc/product` 1.2.0 — no visual changes to any existing component.
+`@tfrc/foundation` unchanged at 1.1.1.
+
+### `@tfrc/product` 1.2.0
+
+- **Fixed** (DS-1) `.balance` raw color literal: `color: #fff` replaced with
+  `color: var(--color-accent-fg)` — no visual change (`--color-accent-fg: #fff`);
+  components.css now contains zero raw color literals.
+- **Added** (DS-1) three on-accent overlay tokens (product-only, not in CONTRACT.md):
+  `--color-accent-fg-line`, `--color-accent-fg-line-hover`, `--color-accent-fg-hover-bg`.
+- **Added** (DS-2A) six product-spectrum hue tokens to product's `tokens.css`:
+  `--product-capital/estate/lending/insight/legal/market`. Values identical to meridian.css;
+  foundation copies deprecated in Release 3 (DS-2B).
+- **Added** (DS-4) `packages/product/bin/tfrc-verify.js` shim — re-exposes the foundation
+  bin so `pnpm exec tfrc-verify` / `yarn workspace … tfrc-verify` work from a consumer
+  workspace that depends on `@tfrc/product` directly.
+- **Added** (DS-5) six component dimension tokens: `--radius-xs`, `--radius-icon`,
+  `--size-icon`, `--size-control-sm`, `--step-2xs`, `--step-xl`. Corresponding literals
+  in `components.css` replaced; spacing literals equal to `--space-1/2/3/4` replaced.
+  Computed output of every existing component is identical (static value check).
+- **Changed** (DS-6) `.field input` selector extended to `.field input, .field select,
+  .field textarea`. `.field input.num` remains input-only.
+- **Added** (DS-6) `.table` component for native HTML tables (header style, cell padding,
+  row separators, `td.num`/`th.num` numeric modifier).
+- **Added** (DS-6) `.dialog` component for native `<dialog>` (raised surface, border,
+  radius, `--space-5` padding, `max-width: 32rem`, scrim backdrop).
+- **Added** (DS-6) `--color-scrim` product-only token (`oklch(0.166 0.024 270 / 0.40)`).
+- **Changed** (DS-10) `README.md`: `~23 components` → `11 component families` (accurate
+  count after DS-6; list updated to match).
+- **Docs** (DS-4) `CONSUMING.md`: tfrc-verify invocations updated with per-package-manager
+  commands (`npx`, `pnpm exec`, `yarn workspace`).
+- **Docs** (DS-9) `CONSUMING.md`: new Fonts section documenting families, weights,
+  self-hosting instructions, and SIL OFL licence.
+- **Docs** (DS-10) `CONSUMING.md`: cascade layers section updated to full 5-layer order
+  (`@layer theme, base, components, app, utilities;`) with `app` layer guidance and
+  updated Tailwind v4 example.
+- **Docs** (DS-6) `CONSUMERS.md`: component promotion decisions table added (Select,
+  DatePicker, Table, Modal candidates from finance-manager).
+
+---
+
 ## 1.3.1 — 2026-12-03
 
 Release 1 of the consumer-driven fix series (`tfrc-design-system.sonnet.md`).

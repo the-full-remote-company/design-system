@@ -10,8 +10,8 @@ same commit. This file drifting out of sync with reality is the single
 fastest way this repo becomes unmaintainable for the next agent.
 
 ```yaml
-repo_version: 1.3.1
-last_updated: 2026-12-03
+repo_version: 1.3.2
+last_updated: 2026-12-03  # 1.3.2
 status: All three packages are LIVE on npm, published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
@@ -56,8 +56,10 @@ spec_driven_development:
 packages:                     # renamed 2026-08-08 by decisions/0008.md.
   "@tfrc/foundation": 1.1.1   # v1.3.1: DS-3 MIXED_DIALECT fix; DS-4 bin
   "@tfrc/marketing":  1.1.0   # exports entry. v1.1.0: cascade layers
-  "@tfrc/product":    1.1.1   # (decisions/0010.md). @tfrc/product pin
-                              # bumped to foundation 1.1.1 (was 1.0.0).
+  "@tfrc/product":    1.2.0   # (decisions/0010.md). v1.3.2: DS-1/2A/4/5/6/9/10:
+                              # tokenise components, .table/.dialog, field
+                              # extended to select/textarea, product hues
+                              # owned by product, shim bin, font docs.
                               # Prior to this, all three were at 1.0.4,
                               # published via OIDC with Publishing access
                               # fully locked down (tokens disallowed at the

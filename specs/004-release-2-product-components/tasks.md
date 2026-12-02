@@ -1,0 +1,58 @@
+# Tasks: Release 2 — Product Component Improvements & Token Housekeeping
+
+**Input:** `specs/004-release-2-product-components/plan.md`
+
+Tasks are ordered contract-first. Independent tasks are marked `[P]`.
+
+---
+
+## Phase 1 — tokens.css additions
+
+- [ ] **T001** Add DS-1 overlay tokens to `packages/product/src/tokens.css` (product-only section).
+- [ ] **T002 [P]** Add DS-2A `--product-*` hue tokens to `packages/product/src/tokens.css`.
+- [ ] **T003 [P]** Add DS-5 dimension tokens to `packages/product/src/tokens.css`.
+- [ ] **T004 [P]** Add DS-6 `--color-scrim` token to `packages/product/src/tokens.css`.
+- [ ] **T005** Run `node scripts/check-contract.js` → must exit 0 (new tokens are product-only;
+      contract requires the same 24 tokens as before).
+
+## Phase 2 — components.css changes
+
+- [ ] **T006** DS-1: replace `color: #fff` in `.balance` with `color: var(--color-accent-fg)`.
+- [ ] **T007** DS-5: replace all twelve dimension/spacing literals with their tokens per plan.md's
+      replacement table. Leave the exclusions unchanged.
+- [ ] **T008** DS-6: change `.field input {` to `.field input, .field select, .field textarea {`.
+      Keep `.field input.num` selector unchanged.
+- [ ] **T009** DS-6: add `.table` and `.dialog` components inside `@layer components`.
+- [ ] **T010** Verify: `grep -nE '#[0-9a-fA-F]{3,8}\b|rgba?\(|oklch\(' packages/product/src/components.css`
+      returns no results.
+- [ ] **T011** Run `node scripts/lint-boundaries.js` → must exit 0.
+
+## Phase 3 — DS-4 shim
+
+- [ ] **T012 [P]** Create `packages/product/bin/tfrc-verify.js` with the shim content.
+- [ ] **T013 [P]** Add `"bin": { "tfrc-verify": "bin/tfrc-verify.js" }` to `packages/product/package.json`.
+- [ ] **T014 [P]** Add `"bin"` to the `"files"` array in `packages/product/package.json`.
+
+## Phase 4 — Documentation
+
+- [ ] **T015 [P]** `CONSUMING.md`: update the "Verify your repo" section with per-package-manager
+      invocations (DS-4 docs).
+- [ ] **T016 [P]** `CONSUMING.md`: add a `## Fonts` section (DS-9).
+- [ ] **T017 [P]** `CONSUMING.md`: update the cascade layers section to `@layer theme, base,
+      components, app, utilities;` with `app` layer explanation and updated Tailwind v4 guidance (DS-10).
+- [ ] **T018 [P]** `CONSUMERS.md`: add a "Component promotion decisions" section recording the
+      four finance-manager candidates and their outcomes (DS-6).
+- [ ] **T019 [P]** `packages/product/README.md`: replace `~23 components` with `11 component families`.
+- [ ] **T020 [P]** `packages/product/package.json`: update description string to match README.
+
+## Phase 5 — Version bump and final verification
+
+- [ ] **T021** Bump `packages/product/package.json` `"version"` from `1.1.1` to `1.2.0`.
+- [ ] **T022** Run `node scripts/check-contract.js` → exit 0.
+- [ ] **T023** Run `node scripts/lint-boundaries.js` → exit 0.
+- [ ] **T024** Run `node scripts/test-verify-consumer.js` → exit 0, all 12 cases pass.
+
+## Phase 6 — Close out
+
+- [ ] **T025** Add Release 2 entry to `CHANGELOG.md`.
+- [ ] **T026** Update `STATE.md`: bump `@tfrc/product` to `1.2.0`; update last_updated.

@@ -1,8 +1,8 @@
 {
   "name": "@tfrc/product",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "license": "MIT",
-  "description": "The product dialect of the visual language — application UI. Mobile-first, ~23 components, 44px touch floor. A deliberately small set (button, field, list/row, balance, amount, pill, segmented control, tabs) that products theme over and extend locally; they do not fork it. Never imports from @tfrc/marketing.",
+  "description": "The product dialect of the visual language — application UI. Mobile-first, 11 component families, 44px touch floor. A deliberately small set (button, field, pill, amount, list, row, balance, segmented control, tabs, table, dialog) that products theme over and extend locally; they do not fork it. Never imports from @tfrc/marketing.",
   "keywords": ["design-system", "design-tokens", "css", "tailwind", "product-ui"],
   "repository": {
     "type": "git",
@@ -16,7 +16,10 @@
     ".": "./src/index.css",
     "./themes/*": "./src/themes/*.css"
   },
-  "files": ["src", "README.md"],
+  "bin": {
+    "tfrc-verify": "bin/tfrc-verify.js"
+  },
+  "files": ["src", "bin", "README.md"],
   "dependencies": {
     "@tfrc/foundation": "1.1.1"
   },

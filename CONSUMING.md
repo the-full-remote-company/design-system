@@ -90,58 +90,76 @@ This system's reset lives in `@layer base` and every component
 deliberately **not** layered — see `decisions/0010-cascade-layers-for-
 consumer-overrides.md` if you want the reasoning.
 
-This matters because of what it lets you do: declare your own utility
-layer *after* these two, and your utilities reliably win the cascade
-against this system's components — no `!important`, no specificity
-arms race with `.field input`.
+Declare the full layer order **once, before any import**, at the top of
+your entry stylesheet:
 
 ```css
 /* src/styles.css — your one entry point */
-@layer base, components, utilities;   /* declare the order FIRST */
+@layer theme, base, components, app, utilities;
 
 @import "@tfrc/product/themes/finance";
+
+/* Your own application-level styles — above kit components, below utilities */
+@layer app {
+  .holdings-header { padding: var(--space-4); }
+}
 
 @layer utilities {
   .mt-4 { margin-top: var(--space-4); }
 }
 ```
 
-**Using Tailwind v4?** It already generates `@layer theme, base, components,
-utilities;` for you. Add this system's two layer names into that same
-statement, in the same relative position, before your own `@tailwind`-style
-imports:
+The five layers, in order:
+- **`theme`** — design-system theme variables (Tailwind v4 uses this layer too)
+- **`base`** — this kit's reset and accessibility floor
+- **`components`** — this kit's component CSS (`.btn`, `.field`, `.table`, etc.)
+- **`app`** — your own application styles that need to override kit components
+- **`utilities`** — utility classes (Tailwind, hand-written) that always win
+
+**Using Tailwind v4?** Its `@import "tailwindcss"` already registers
+`@layer theme, base, components, utilities;`. Slot `app` between
+`components` and `utilities`, and use the `app` layer for any style that
+overrides a kit component:
 
 ```css
 /* src/styles.css */
-@import "tailwindcss";              /* Tailwind's own base/components/utilities */
-@layer base, components, tailwind-utilities;
+@layer theme, base, components, app, utilities;
 
+@import "tailwindcss";
 @import "@tfrc/product/themes/finance";
 
-@layer tailwind-utilities {
-  @tailwind utilities;
+@layer app {
+  /* Overrides that need to beat @layer components, but not utilities */
+  .field select { appearance: none; }
 }
 ```
 
-The exact syntax depends on your Tailwind v4 setup (whether you're using
-`@tailwind` directives or the newer `@import "tailwindcss" layer(utilities)`
-form) — the requirement is only that whichever layer holds your utility
-classes is declared **after** `base` and `components` in the order
-statement. `npx tfrc-verify` (below) checks for the common mistake:
-writing the list backwards.
+`tfrc-verify` (below) checks for the common mistake: writing the list
+backwards so `utilities` appears before `base` or `components`.
 
 ## Verify your repo, in your repo
 
+Run from your repo root, passing `--dir` if your package.json is not at
+the root. Use the command that matches your package manager and project
+layout — the tool ships as a bin in `@tfrc/product`, so `exec`/`workspace`
+commands resolve it from your installed `node_modules`:
+
 ```bash
-npx tfrc-verify
+# npm (from repo root, or any directory)
+npx tfrc-verify --dir <repo-root>
+
+# pnpm (from a workspace package that depends on @tfrc/product)
+pnpm --filter <package-name> exec tfrc-verify --dir <repo-root>
+
+# yarn (from a workspace package that depends on @tfrc/product)
+yarn workspace <package-name> tfrc-verify --dir <repo-root>
 ```
 
-Wire this into your CI as a required check. It is dependency-free and needs
-no configuration:
+Wire it into your CI as a required check:
 
 ```yaml
 # .github/workflows/ci.yml in YOUR repo
-- run: npx tfrc-verify
+- run: npx tfrc-verify --dir .
 ```
 
 It reports:
@@ -174,6 +192,41 @@ background, an OG image color — annotate it:
 count is the visible symptom of the shared language failing to cover your
 product; treat it as a prompt to ask for a token, not as a way to silence
 the check.
+
+## Fonts
+
+This package does not ship font files. The component CSS references three
+families via `--font-display`, `--font-ui`, and `--font-mono`; your app
+is responsible for loading them. All three are **SIL Open Font Licence**:
+
+| Token | Family | Weights used |
+|---|---|---|
+| `--font-display` | Bricolage Grotesque | 800 |
+| `--font-ui` | IBM Plex Sans | 400, 500, 600, 700 |
+| `--font-mono` | JetBrains Mono | 400 |
+
+**Self-host** so no visitor request reaches a third party. Two good options:
+
+```bash
+# Next.js (downloads at build time — no CDN request at runtime)
+# next/font/google handles subsetting and font-display automatically.
+
+# Standalone (works with any bundler)
+npm install @fontsource/bricolage-grotesque @fontsource/ibm-plex-sans @fontsource/jetbrains-mono
+```
+
+```css
+/* src/styles.css — if using @fontsource */
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+```
+
+If you load them yourself (e.g. via a `<link>` or a custom `@font-face`),
+add `font-display: swap` so text stays readable while the fonts load.
 
 ## Rules you must not break
 

@@ -39,6 +39,21 @@ Neither has a repo yet, and nothing below is a commitment to a date.
   source — its own ADR amending Article VIII. See `decisions/0007.md`'s
   Alternatives.
 
+## Component promotion decisions
+
+Recorded here because AGENTS.md rule 4 requires the third-use threshold to be
+documented so a future agent does not re-derive a decision already made.
+
+| Component | Requested by | Use count | Decision | Ships in |
+|---|---|---|---|---|
+| Select | finance-manager | 6 | Covered by `.field select` extension — no new class | 1.2.0 |
+| DatePicker | finance-manager | 7 | Covered by `.field select` / `.field input` patterns — no new class | 1.2.0 |
+| Table | finance-manager | 3 | Accepted — 3 uses meets rule-4 threshold (counts uses, not consumers; R4 confirmed) | 1.2.0 |
+| Modal | finance-manager | 4 | Accepted — 4 uses meets rule-4 threshold; ships as `.dialog` on native `<dialog>` | 1.2.0 |
+
+Rule-4 wording: "Promote to foundation on the THIRD identical use, never earlier." Counts uses.
+These are promoted to `@tfrc/product` (not foundation — they are product-layer components).
+
 ## Adding yourself
 
 1. Read `CONSUMING.md`.
