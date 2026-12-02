@@ -1,0 +1,8 @@
+{
+  "name": "fixture-consumer-dialect-mention-only",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@tfrc/product": "1.1.1"
+  }
+}

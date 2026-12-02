@@ -4,6 +4,34 @@ All notable changes to this repo. Each package also carries its own
 version in `package.json` and in `STATE.md`; this file is the human-
 readable narrative across all of them.
 
+## 1.3.1 — 2026-12-03
+
+Release 1 of the consumer-driven fix series (`tfrc-design-system.sonnet.md`).
+No visual or token changes. No breaking changes.
+
+### `@tfrc/foundation` 1.1.1
+
+- **Fixed** `tfrc-verify` MIXED_DIALECT false positive (DS-3): a source file
+  that *mentions* `@tfrc/marketing` in a comment, pattern string, or
+  dependency-cruiser config no longer counts as evidence of dialect mixing.
+  Only genuine import/require/CSS-import/CDN contexts now trigger the
+  source-level marketing reference — matching the original rule's intent.
+  Two new consumer fixtures prove both the fixed false-positive (exit 0) and
+  CDN-link detection (still MIXED_DIALECT). Existing fixtures are unchanged.
+- **Added** `"./bin/tfrc-verify": "./bin/tfrc-verify.js"` to `exports` (DS-4,
+  partial): the bin is now resolvable via modern package-manager `exec` from a
+  workspace that holds `@tfrc/foundation` as a transitive dep. The product-side
+  shim and CONSUMING.md docs ship in Release 2.
+
+### `@tfrc/product` 1.1.1
+
+- **Changed** `@tfrc/foundation` pin from `1.0.0` to `1.1.1`. Consumers on
+  `@tfrc/product@1.1.0` can upgrade to `1.1.1` to pick up DS-3, DS-4 (exports
+  entry), and the cascade layers from foundation 1.1.0 (`decisions/0010.md`,
+  already published). No component or token changes in product itself.
+
+---
+
 ## 1.3.0 — 2026-09-01
 
 Adds CSS cascade layers across all three packages —

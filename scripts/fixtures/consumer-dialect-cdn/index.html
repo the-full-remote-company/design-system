@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- VIOLATION: loading the marketing dialect over CDN while depending on
+         the product dialect in package.json. Both dialects in one bundle. -->
+    <link href="https://cdn.jsdelivr.net/npm/@tfrc/marketing@1.1.0/src/index.css" rel="stylesheet" />
+    <link href="/dist/app.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

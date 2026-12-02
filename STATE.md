@@ -10,8 +10,8 @@ same commit. This file drifting out of sync with reality is the single
 fastest way this repo becomes unmaintainable for the next agent.
 
 ```yaml
-repo_version: 1.3.0
-last_updated: 2026-09-01
+repo_version: 1.3.1
+last_updated: 2026-12-03
 status: All three packages are LIVE on npm, published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
@@ -54,9 +54,10 @@ spec_driven_development:
                              # `specify` CLI against this repo
 
 packages:                     # renamed 2026-08-08 by decisions/0008.md.
-  "@tfrc/foundation": 1.1.0   # v1.3.0: cascade layers (decisions/0010.md).
-  "@tfrc/marketing":  1.1.0   # MINOR — behavioral (unlayered -> layered
-  "@tfrc/product":    1.1.0   # CSS) but not breaking: consumers: none_yet.
+  "@tfrc/foundation": 1.1.1   # v1.3.1: DS-3 MIXED_DIALECT fix; DS-4 bin
+  "@tfrc/marketing":  1.1.0   # exports entry. v1.1.0: cascade layers
+  "@tfrc/product":    1.1.1   # (decisions/0010.md). @tfrc/product pin
+                              # bumped to foundation 1.1.1 (was 1.0.0).
                               # Prior to this, all three were at 1.0.4,
                               # published via OIDC with Publishing access
                               # fully locked down (tokens disallowed at the
@@ -109,7 +110,9 @@ publishing:
 consumer_verification:          # the half of governance that runs OUTSIDE
                                 # this repo. decisions/0009.md, specs/002.
   tool: packages/foundation/bin/tfrc-verify.js   # bin name: tfrc-verify
-  invoked_by_consumers_as: "npx tfrc-verify"
+  invoked_by_consumers_as: "npx tfrc-verify"  # foundation 1.1.1 also exposes
+                                              # ./bin/tfrc-verify in exports;
+                                              # product shim ships in Release 2
   self_test: scripts/test-verify-consumer.js     # runs in CI
   fixtures: scripts/fixtures/consumer-*          # one per violation code;
                                                  # most deliberately broken

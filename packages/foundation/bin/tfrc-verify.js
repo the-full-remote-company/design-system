@@ -202,6 +202,18 @@ const OKLCH_LITERAL = /\boklch\(\s*([0-9.]+%?)\s+([0-9.]+%?)\s+([0-9.]+)/g;
 // `components`/`base` in a single line, so only that form is checked here.
 const LAYER_STATEMENT = /@layer\s+([a-zA-Z0-9_-]+(?:\s*,\s*[a-zA-Z0-9_-]+)+)\s*;/g;
 
+// DS-3: a source-level marketing reference is only counted when @tfrc/marketing
+// appears in a genuine import/load context — not in comments, pattern strings,
+// regex literals, or prose. Five contexts are recognised:
+//   1. ES import/export … from "pkg" or bare import "pkg"
+//   2. CJS require("pkg") or dynamic import("pkg")
+//   3. CSS @import "pkg" or @import url("pkg")
+//   4. CSS url("pkg") reference
+//   5. An https:// URL containing the package name (CDN links, <link> tags)
+// Everything else (depruiser config paths, comments, linter prose) is not an
+// import and does not indicate the consumer is using the marketing dialect.
+const MARKETING_IMPORT_CTX = /(?:\bfrom\s+['"]@tfrc\/marketing|\bimport\s+['"]@tfrc\/marketing|(?:require|import)\s*\(\s*['"]@tfrc\/marketing|@import\s+(?:url\s*\(\s*)?['"]@tfrc\/marketing|\burl\s*\(\s*['"]@tfrc\/marketing|https?:\/\/[^\s'"]*@tfrc\/marketing)/;
+
 for (const file of files) {
   const rel = path.relative(ROOT, file) || path.basename(file);
   let content;
@@ -218,7 +230,7 @@ for (const file of files) {
     const prev = i > 0 ? lines[i - 1] : "";
     const allowed = ALLOW_RAW.test(line) || ALLOW_RAW.test(prev);
 
-    if (/@tfrc\/marketing/.test(line)) referencedInSource.marketing.push(`${rel}:${lineNo}`);
+    if (MARKETING_IMPORT_CTX.test(line)) referencedInSource.marketing.push(`${rel}:${lineNo}`);
     if (/@tfrc\/product/.test(line)) referencedInSource.product.push(`${rel}:${lineNo}`);
 
     /* --- Check 2: reserved market-direction colors (FR-008) --- */

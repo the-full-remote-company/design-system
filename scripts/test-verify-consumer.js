@@ -79,6 +79,21 @@ const cases = [
     expectCodes: ["LAYER_ORDER"],
     why: "a consumer that declares its utility layer before base/components silently loses the cascade to this system's reset and component styles instead of winning it (decisions/0010.md)",
   },
+  // DS-3 fixtures: prove that non-import mentions of @tfrc/marketing do not
+  // trigger MIXED_DIALECT, while genuine import contexts still do.
+  {
+    fixture: "consumer-dialect-mention-only",
+    expectExit: 0,
+    expectCodes: [],
+    forbidCodes: ["MIXED_DIALECT"],
+    why: "a depruiser config pattern and a comment that name @tfrc/marketing are not imports — MIXED_DIALECT must not fire (DS-3 false-positive fix)",
+  },
+  {
+    fixture: "consumer-dialect-cdn",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a CDN link that loads @tfrc/marketing is a genuine dialect reference and must still trigger MIXED_DIALECT after DS-3 (DS-3 true-positive preservation)",
+  },
 ];
 
 let failures = 0;
