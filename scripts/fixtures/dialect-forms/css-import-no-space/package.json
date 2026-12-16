@@ -1,0 +1,8 @@
+{
+  "name": "fixture-dialect-css-import-no-space",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@tfrc/product": "1.2.2"
+  }
+}

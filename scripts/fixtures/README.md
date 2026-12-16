@@ -18,8 +18,10 @@ contains a hex literal (Article IV), `consumer-reserved-color` uses
 `utilities` before `components`/`base`, which violates `decisions/0010.md`
 rather than a constitution article directly, but the same rule applies:
 do not copy any of them as an example of correct usage — `CONSUMING.md` at
-the repo root is the correct example. `consumer-clean` is the only
-compliant one.
+the repo root is the correct example. `consumer-clean` is the model
+compliant consumer. `consumer-dialect-mention-only` also passes, and
+`consumer-primitive-token` exits 0 with a warning; both exist to prove that
+the tool does not over-report.
 
 Two fixtures cover *preconditions* rather than rule violations:
 `consumer-no-dialect` has a manifest but has adopted neither dialect, and
@@ -27,6 +29,13 @@ Two fixtures cover *preconditions* rather than rule violations:
 rather than exit 0, because a silent pass in those states is
 indistinguishable from a real pass — a consumer would believe it was
 covered while the checker never had anything to check.
+
+`dialect-forms/` holds one small consumer per way of referring to the
+marketing dialect (`specs/003`, Amendment 1). They are separate because the
+tool reports a single `MIXED_DIALECT` per run, so one form in a shared fixture
+could hide a failure to detect another. Three of them, `comment-disabled-import`,
+`comment-public-link` and `lint-message`, only mention the dialect and must pass.
+The rest must fail.
 
 Between them these fixtures cover every violation code the tool can emit —
 `consumer-reserved-color` covers two, the rest one each — and

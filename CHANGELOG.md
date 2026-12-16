@@ -4,6 +4,28 @@ All notable changes to this repo. Each package also carries its own
 version in `package.json` and in `STATE.md`; this file is the human-
 readable narrative across all of them.
 
+## 1.3.4 — 2026-12-16
+
+Amendment 1 to Release 1 of the consumer-driven fix series (`specs/003`).
+No visual or token changes. No breaking changes. Not yet published: npm still
+serves 1.1.0 of all three packages, so 1.3.1–1.3.4 will reach consumers together.
+
+### `@tfrc/foundation` 1.2.1
+
+- **Fixed** `tfrc-verify` MIXED_DIALECT missing genuine loads of
+  `@tfrc/marketing` since the 1.3.1 change: unquoted or unspaced `@import`, `~` and
+  `node_modules/` paths, web addresses without a scheme, template-literal
+  `import()`, and statements split across lines.
+- **Fixed** MIXED_DIALECT false alarms on commented-out imports, web addresses in
+  comments, and import-like wording inside a quoted sentence.
+- **Added** 19 fixtures in `scripts/fixtures/dialect-forms/`, one per reference form.
+
+### `@tfrc/product` 1.2.2
+
+Pin bumped `@tfrc/foundation` from `1.2.0` to `1.2.1`. No product source changes.
+
+---
+
 ## 1.3.3 — 2026-12-03
 
 Release 3 of the consumer-driven fix series (`tfrc-design-system.sonnet.md`).

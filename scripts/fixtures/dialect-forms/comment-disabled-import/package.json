@@ -1,0 +1,8 @@
+{
+  "name": "fixture-dialect-comment-disabled-import",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@tfrc/product": "1.2.2"
+  }
+}

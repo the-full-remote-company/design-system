@@ -214,17 +214,165 @@ const LAYER_STATEMENT = /@layer\s+([a-zA-Z0-9_-]+(?:\s*,\s*[a-zA-Z0-9_-]+)+)\s*;
 // Warning in foundation 1.2.0 (exit code unchanged); error in foundation 2.0.0.
 const PRIMITIVE_TOKEN_USE = /var\(\s*--(ramp|product)-[a-zA-Z0-9_-]+/;
 
-// DS-3: a source-level marketing reference is only counted when @tfrc/marketing
-// appears in a genuine import/load context — not in comments, pattern strings,
-// regex literals, or prose. Five contexts are recognised:
-//   1. ES import/export … from "pkg" or bare import "pkg"
-//   2. CJS require("pkg") or dynamic import("pkg")
-//   3. CSS @import "pkg" or @import url("pkg")
-//   4. CSS url("pkg") reference
-//   5. An https:// URL containing the package name (CDN links, <link> tags)
-// Everything else (depruiser config paths, comments, linter prose) is not an
-// import and does not indicate the consumer is using the marketing dialect.
-const MARKETING_IMPORT_CTX = /(?:\bfrom\s+['"]@tfrc\/marketing|\bimport\s+['"]@tfrc\/marketing|(?:require|import)\s*\(\s*['"]@tfrc\/marketing|@import\s+(?:url\s*\(\s*)?['"]@tfrc\/marketing|\burl\s*\(\s*['"]@tfrc\/marketing|https?:\/\/[^\s'"]*@tfrc\/marketing)/;
+// DS-3, specs/003 Amendment 1: a source-level marketing reference counts only
+// when it loads the package, not when a comment, lint pattern, or sentence
+// mentions it. That takes two steps per file: classify() finds comments and
+// strings, then findMarketingLoads() matches load statements across the whole
+// file, so quoting, spacing, and line breaks cannot hide one. When the scanner
+// cannot tell, it leaves text as code: a false alarm is visible, a miss is not.
+const CODE = 0;
+const STRING = 1;
+const COMMENT = 2;
+const MARKUP_EXTENSIONS = new Set([".html", ".vue", ".svelte", ".astro"]);
+
+// A `/` after one of these starts a regex literal rather than a division.
+const REGEX_MAY_FOLLOW = /(?:^|[(,=:[!&|?{};>]|\breturn)\s*$/;
+const REGEX_LITERAL = /\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\//y;
+
+function classifyScript(src, kinds, start, end) {
+  const substitutions = []; // open-brace count for each enclosing `${…}`
+  let inTemplate = false;
+  let i = start;
+  while (i < end) {
+    const ch = src[i];
+    const next = src[i + 1];
+    if (inTemplate) {
+      if (ch === "$" && next === "{") {
+        substitutions.push(0);
+        inTemplate = false;
+        i += 2;
+        continue;
+      }
+      const width = ch === "\\" ? 2 : 1;
+      kinds.fill(STRING, i, Math.min(i + width, end));
+      if (ch === "`") inTemplate = false;
+      i += width;
+      continue;
+    }
+    if (ch === "`") {
+      kinds[i] = STRING;
+      inTemplate = true;
+    } else if (ch === "{" && substitutions.length) {
+      substitutions[substitutions.length - 1]++;
+    } else if (ch === "}" && substitutions.length) {
+      if (substitutions[substitutions.length - 1] === 0) {
+        substitutions.pop();
+        inTemplate = true;
+      } else {
+        substitutions[substitutions.length - 1]--;
+      }
+    } else if (ch === '"' || ch === "'") {
+      let close = i + 1;
+      while (close < end && src[close] !== ch && src[close] !== "\n") close += src[close] === "\\" ? 2 : 1;
+      if (close < end && src[close] === ch) {
+        kinds.fill(STRING, i, close + 1);
+        i = close;
+      }
+    } else if (ch === "/" && next === "/" && src[i - 1] !== ":" && src[i - 1] !== "\\") {
+      const newline = src.indexOf("\n", i);
+      const stop = newline === -1 || newline > end ? end : newline;
+      kinds.fill(COMMENT, i, stop);
+      i = stop;
+      continue;
+    } else if (ch === "/" && next === "*") {
+      const close = src.indexOf("*/", i + 2);
+      if (close !== -1 && close + 2 <= end) {
+        kinds.fill(COMMENT, i, close + 2);
+        i = close + 2;
+        continue;
+      }
+    } else if (ch === "/" && next !== "/" && next !== ">" && REGEX_MAY_FOLLOW.test(src.slice(Math.max(start, i - 40), i))) {
+      REGEX_LITERAL.lastIndex = i;
+      if (REGEX_LITERAL.test(src) && REGEX_LITERAL.lastIndex <= end) {
+        i = REGEX_LITERAL.lastIndex;
+        continue;
+      }
+    }
+    i++;
+  }
+}
+
+function classifyStyle(src, kinds, start, end) {
+  // Strings are matched only so that a `/*` inside one is not a comment.
+  const token = /\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g;
+  token.lastIndex = start;
+  let m;
+  while ((m = token.exec(src)) && token.lastIndex <= end) {
+    if (m[0][0] === "/") kinds.fill(COMMENT, m.index, token.lastIndex);
+  }
+}
+
+function classifyMarkup(src, kinds, ext) {
+  const token = /<!--[\s\S]*?-->|(<(script|style)\b[^>]*>)([\s\S]*?)<\/\2\s*>/gi;
+  const frontmatter = ext === ".astro" && /^(\s*---\r?\n)[\s\S]*?\r?\n---/.exec(src);
+  if (frontmatter) {
+    classifyScript(src, kinds, frontmatter[1].length, frontmatter[0].length - 3);
+    token.lastIndex = frontmatter[0].length;
+  }
+  let m;
+  while ((m = token.exec(src))) {
+    if (!m[1]) {
+      kinds.fill(COMMENT, m.index, token.lastIndex);
+      continue;
+    }
+    const start = m.index + m[1].length;
+    const classifyBody = m[2].toLowerCase() === "script" ? classifyScript : classifyStyle;
+    classifyBody(src, kinds, start, start + m[3].length);
+  }
+}
+
+function classify(src, ext) {
+  const kinds = new Uint8Array(src.length); // all CODE
+  if (ext === ".css") classifyStyle(src, kinds, 0, src.length);
+  else if (MARKUP_EXTENSIONS.has(ext)) classifyMarkup(src, kinds, ext);
+  else classifyScript(src, kinds, 0, src.length);
+  return kinds;
+}
+
+// The package name, with whatever leads up to it in the same target: `~`, an
+// installed-file path, a host. The length cap keeps matching linear.
+const MARKETING_TARGET = "[^\\s'\"`()<>]{0,2048}@tfrc\\/marketing(?![\\w-])";
+
+// Script loads: the keyword itself must be code, never part of a string.
+const SCRIPT_LOAD = new RegExp(
+  [
+    `(?<![\\w@$.-])(?:from|import)\\s*['"\`]${MARKETING_TARGET}`,
+    `(?<![\\w$.])(?:require|import)\\s*\\(\\s*['"\`]${MARKETING_TARGET}`,
+  ].join("|"),
+  "g"
+);
+
+// Loads that count anywhere outside a comment, because CSS, markup, and web
+// addresses inside a script string can all be real loads.
+const ANYWHERE_LOAD = new RegExp(
+  [
+    `@import\\s*(?:url\\(\\s*)?['"]?${MARKETING_TARGET}`,
+    `\\burl\\(\\s*['"]?${MARKETING_TARGET}`,
+    `\\b(?:href|src)\\s*=\\s*\\{?\\s*['"\`]?${MARKETING_TARGET}`,
+    `(?:https?:|(?<=['"\`(=\\s]))\\/\\/${MARKETING_TARGET}`,
+  ].join("|"),
+  "g"
+);
+
+/** Line numbers (1-based, ascending) where the file loads @tfrc/marketing. */
+function findMarketingLoads(src, ext) {
+  if (!src.includes(MARKETING_PKG)) return [];
+  const kinds = classify(src, ext);
+  let visible = "";
+  let copied = 0;
+  for (let i = 0; i < src.length; i++) {
+    if (kinds[i] !== COMMENT || src[i] === "\n") continue;
+    visible += src.slice(copied, i) + " ";
+    copied = i + 1;
+  }
+  visible += src.slice(copied);
+
+  const lines = new Set();
+  const record = (index) => lines.add(visible.slice(0, index).split("\n").length);
+  for (const m of visible.matchAll(SCRIPT_LOAD)) if (kinds[m.index] === CODE) record(m.index);
+  for (const m of visible.matchAll(ANYWHERE_LOAD)) record(m.index);
+  return [...lines].sort((a, b) => a - b);
+}
 
 for (const file of files) {
   const rel = path.relative(ROOT, file) || path.basename(file);
@@ -236,13 +384,16 @@ for (const file of files) {
   }
   const lines = content.split("\n");
 
+  for (const lineNo of findMarketingLoads(content, path.extname(file))) {
+    referencedInSource.marketing.push(`${rel}:${lineNo}`);
+  }
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const lineNo = i + 1;
     const prev = i > 0 ? lines[i - 1] : "";
     const allowed = ALLOW_RAW.test(line) || ALLOW_RAW.test(prev);
 
-    if (MARKETING_IMPORT_CTX.test(line)) referencedInSource.marketing.push(`${rel}:${lineNo}`);
     if (/@tfrc\/product/.test(line)) referencedInSource.product.push(`${rel}:${lineNo}`);
 
     /* --- Check 2: reserved market-direction colors (FR-008) --- */
