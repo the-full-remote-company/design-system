@@ -1,6 +1,7 @@
 # Feature Specification: Release 1 — Verification False-Positive Fix & Tool Discoverability
 
-**Branch:** `003-release-1-mixed-dialect-and-bin` | **Date:** 2026-12-03 | **Status:** Implemented
+**Branch:** `003-release-1-mixed-dialect-and-bin` | **Date:** 2026-12-03 | **Amended:** 2026-12-16
+**Status:** Original scope implemented (`507d4b2`), unpublished. Amendment 1 approved and implemented 2026-12-16, unpublished.
 **Input:** `tfrc-design-system.sonnet.md` (2026-12-02) — DS-3 and the DS-4 foundation exports
 entry; Release 1 from the consumer-driven fixes briefing.
 
@@ -151,7 +152,128 @@ can only run it with an older, more brittle invocation.
   package metadata change. Neither alters the token contract, the boundary rule
   itself, the reserved-hue bands, or the palette/theme mechanism.
 
-## Review Checklist
+---
+
+## Amendment 1 — Close the detection gaps (2026-12-16)
+
+**Status:** Approved by the owner on 2026-12-16. Designed in `plan.md` and broken
+down in `tasks.md`, under the same heading. Implemented 2026-12-16.
+
+### Why
+
+A re-check on 2026-12-16 found that the implementation does not fully meet
+FR-001 or FR-002. Some genuine loads of the marketing dialect, which the
+published tool catches, now pass unnoticed unless the root dependency
+manifest also declares that dialect. Some harmless comments still raise a
+false alarm. Two reference kinds from the briefing have no test of their own.
+None of this has been published, so no consumer is affected yet.
+
+| Observed on `aeb429a`, product-only manifest | Expected | Actual |
+|---|---|---|
+| `@import url(@tfrc/marketing)` (no quotes) | violation | pass |
+| `@import"@tfrc/marketing"` (no space) | violation | pass |
+| `@import "~@tfrc/marketing"` | violation | pass |
+| `@import` or `<link href>` of a `node_modules/@tfrc/marketing/…` path | violation | pass |
+| `<link href="//cdn…/@tfrc/marketing@…">` | violation | pass |
+| `import()` with a template literal and no substitution | violation | pass |
+| `import()`, or `import … from`, with the specifier on the next line | violation | pass |
+| `// do not write: import "@tfrc/marketing"` | pass | violation |
+| `// see https://www.npmjs.com/package/@tfrc/marketing` | pass | violation |
+| `message: "Do not import from '@tfrc/marketing' here"` | pass | violation |
+
+### Additional acceptance scenarios
+
+7. **Given** a consumer that declares only the product dialect,
+   **When** a file genuinely loads the marketing dialect in any form marked
+   "violation" in the table above,
+   **Then** the verification tool reports a MIXED_DIALECT violation.
+
+8. **Given** the same consumer,
+   **When** a comment contains a disabled import of the marketing dialect, or a
+   link to its public page,
+   **Then** the verification tool reports zero violations.
+
+9. **Given** the same consumer,
+   **When** a lint message tells developers, in a sentence, not to import the
+   marketing dialect,
+   **Then** the verification tool reports zero violations.
+
+10. **Given** a consumer whose dependency manifest declares both dialects and
+    whose files mention neither,
+    **Then** the verification tool reports a MIXED_DIALECT violation.
+
+11. **Given** a consumer that declares only the product dialect,
+    **When** a script imports the marketing dialect and nothing else refers to it,
+    **Then** the verification tool reports a MIXED_DIALECT violation.
+
+### Additional edge cases
+
+- A genuine load with a comment beside it, on the same line, is still reported.
+- A web address contains the same characters that begin a comment in some
+  languages. That must not cause a genuine load by web address to be ignored.
+- A load is still reported when it follows a comment that has already ended.
+- A non-comment web address containing the marketing dialect's name is still
+  reported, even if it is only a link. This keeps FR-002(d) and the briefing's
+  DS-3 decision as they are.
+- If the tool cannot tell whether a reference is genuine, it reports it. A false
+  alarm is visible; a missed mix is not.
+
+### Additional functional requirements
+
+- **FR-006**: The dialect-mixing rule MUST detect a genuine load regardless of
+  optional quoting, optional spacing, line breaks within the statement, or
+  whether the address is a package name, an installed-file path, or a web
+  address with or without its scheme. This clarifies FR-002.
+- **FR-007**: The dialect-mixing rule MUST ignore commented-out loads, web
+  addresses in comments, and import-like wording inside a longer quoted
+  sentence. This clarifies FR-001.
+- **FR-008**: Every form in the table above, and each edge case that states an
+  outcome, MUST have an automated test.
+- **FR-009**: Script import and manifest-only declaration MUST each be tested in
+  isolation, so that one kind of reference cannot hide a failure to detect another.
+
+### Additional success criteria
+
+- **SC-004**: All ten forms in the table produce their expected result.
+- **SC-005**: Each new test for a form whose actual result is wrong today is
+  observed failing before the fix and passing after it.
+- **SC-006**: Every test that exists today still passes unmodified.
+
+### Amendment assumptions
+
+- **Publication.** Foundation 1.1.1 and product 1.1.1 were never published, and
+  `master` has moved on to 1.2.0 and 1.2.1. The fix therefore ships in the next
+  published versions, not as 1.1.1. `plan.md` settles the exact numbers.
+- **No new escape hatch, runtime dependency or ADR.** The briefing rules out the
+  first two. This is a bug fix to an existing rule (`AGENTS.md` rule 7).
+
+### Out of scope for this amendment
+
+- The same false alarm in the other direction: a marketing consumer that only
+  mentions the product dialect.
+- Dependencies declared in workspace manifests below the scanned root.
+- Names assembled at run time, as already stated in the original edge cases.
+- The R4 reading in the Task 0 table, which is disputed and awaits an owner
+  ruling. It affects DS-6 in Release 2, not this release.
+
+### Amendment review checklist
+
+- [x] Requirements and scenarios focus on outcomes; literal code appears only in
+  the evidence table
+- [x] No `[NEEDS CLARIFICATION]` markers remain
+- [x] Every requirement is independently testable
+- [x] Success criteria are measurable
+- [x] Scenarios use Given/When/Then and are unambiguous
+- [x] Every requirement traces to a scenario or criterion (FR-006→S7; FR-007→S8,S9;
+  FR-008→SC-004,SC-005; FR-009→S10,S11)
+- [x] Edge cases documented; no speculative requirements
+- [x] Nothing implies a 4th package (Article VII) or reuses the reserved hues (Article V)
+
+**Result:** [x] PASS — approved 2026-12-16
+
+---
+
+## Review Checklist (original scope)
 
 Checked inline below — no unresolved markers.
 

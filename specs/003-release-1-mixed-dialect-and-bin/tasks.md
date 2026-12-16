@@ -86,3 +86,53 @@ T001, T002, T003 are independent and may be done in any order (they only add fil
 T008 is marked [P] because it touches only `package.json` and is independent of the
 source-scan fix. T009 and T010 are independent of T005–T007 but should come after the
 test suite is green (T007) to avoid releasing under a version that isn't fully verified.
+
+---
+
+# Amendment 1 — Close the detection gaps (2026-12-16)
+
+**Input:** `plan.md`, Amendment 1. Plan approved 2026-12-16.
+
+## Phase 7 — Prove the gaps
+
+- [x] **T016** Run the three repo checks and confirm each exits 0 before any change.
+- [x] **T017 [P]** Create the 19 fixtures in `scripts/fixtures/dialect-forms/`, as listed
+  in the plan's Fixtures table.
+- [x] **T018** Add one case per fixture to `scripts/test-verify-consumer.js`. Do not edit
+  any existing case.
+- [x] **T019** Run the test against the unfixed tool. Confirm that exactly the 12 fixtures
+  marked "yes" fail and the other seven pass, and record the output here (SC-005). If the
+  result differs, stop and correct the plan.
+  **Result, 2026-12-16:** exit 1, `12 expectations failed`. Failed: `css-url-unquoted`,
+  `css-import-no-space`, `css-tilde`, `css-installed-path`, `link-installed-path`,
+  `link-no-scheme`, `dynamic-template`, `dynamic-next-line`, `from-next-line`,
+  `comment-disabled-import`, `comment-public-link`, `lint-message`. The other seven new
+  cases and every existing case passed.
+
+## Phase 8 — Fix
+
+- [x] **T020** In `packages/foundation/bin/tfrc-verify.js`, add the character classifier
+  (plan, step 1).
+- [x] **T021** Replace `MARKETING_IMPORT_CTX` with the whole-file matcher (plan, step 2).
+  Leave product detection and all other rules unchanged.
+- [x] **T022** Run `node scripts/test-verify-consumer.js`. Every old and new case must pass
+  (SC-004, SC-006).
+- [x] **T023** Time the tool on a generated script of at least 1 MB and on a repeated
+  `href=` input. Each must finish in under 1 second.
+  **Result:** 0.14 s for a 1.2 MB script; 0.14 s for 20,000 repeated `href=`.
+
+## Phase 9 — Close out
+
+- [x] **T024** Bump foundation to 1.2.1. Bump product to 1.2.2 with an exact foundation
+  pin of 1.2.1.
+- [x] **T025** Update `scripts/fixtures/README.md` for the new group, including its claim
+  that `consumer-clean` is the only compliant fixture.
+- [x] **T026** Add the 1.3.4 entry to `CHANGELOG.md`. Update `STATE.md` with the new
+  versions and the fact that npm still serves 1.1.0.
+- [x] **T027** Run the three repo checks again; each must exit 0. Mark the spec amendment
+  implemented. T017–T027 land in one commit, and only when the owner asks for it.
+
+Tagging and publishing are not tasks here. They wait for the owner's R4 ruling.
+
+**Order:** T016 → T017 → T018 → T019 → T020 → T021 → T022, then T023–T026 in any order,
+then T027.

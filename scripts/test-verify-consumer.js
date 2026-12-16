@@ -103,6 +103,125 @@ const cases = [
     why: "var(--product-capital) is a primitive token — PRIMITIVE_TOKEN warning must appear, exit must be 0 (not an error until foundation 2.0.0); var(--theme-product-hue) in the same file must NOT produce a second warning (DS-7)",
     primitiveTokenWarnCount: 1,  // exactly one [PRIMITIVE_TOKEN] line in output
   },
+  // specs/003 Amendment 1: one fixture per reference form, because the tool
+  // reports a single MIXED_DIALECT per run and one form could hide another.
+  {
+    fixture: "dialect-forms/css-url-unquoted",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "an unquoted url() import loads the marketing dialect",
+  },
+  {
+    fixture: "dialect-forms/css-import-no-space",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "CSS allows no space between @import and its target",
+  },
+  {
+    fixture: "dialect-forms/css-tilde",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a bundler-style ~ prefix still loads the package",
+  },
+  {
+    fixture: "dialect-forms/css-installed-path",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "importing by installed-file path still loads the package",
+  },
+  {
+    fixture: "dialect-forms/link-installed-path",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "linking an installed file still loads the package",
+  },
+  {
+    fixture: "dialect-forms/link-no-scheme",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a web address without its scheme is still a CDN load",
+  },
+  {
+    fixture: "dialect-forms/dynamic-template",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a template literal with no substitution is a literal specifier",
+  },
+  {
+    fixture: "dialect-forms/dynamic-next-line",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a line break inside import() does not change what it loads",
+  },
+  {
+    fixture: "dialect-forms/from-next-line",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a line break after from does not change what it loads",
+  },
+  {
+    fixture: "dialect-forms/comment-disabled-import",
+    expectExit: 0,
+    expectCodes: [],
+    forbidCodes: ["MIXED_DIALECT"],
+    why: "a commented-out import loads nothing",
+  },
+  {
+    fixture: "dialect-forms/comment-public-link",
+    expectExit: 0,
+    expectCodes: [],
+    forbidCodes: ["MIXED_DIALECT"],
+    why: "a web address in a comment loads nothing",
+  },
+  {
+    fixture: "dialect-forms/lint-message",
+    expectExit: 0,
+    expectCodes: [],
+    forbidCodes: ["MIXED_DIALECT"],
+    why: "import-like wording inside a longer quoted sentence is prose",
+  },
+  {
+    fixture: "dialect-forms/script-import",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a script import alone, with no manifest entry, must be enough",
+  },
+  {
+    fixture: "dialect-forms/manifest-only",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a manifest declaring both dialects must be enough with no source reference",
+  },
+  {
+    fixture: "dialect-forms/load-beside-comment",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a trailing comment does not disable the import before it",
+  },
+  {
+    fixture: "dialect-forms/load-after-comment",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a comment that has ended does not disable what follows it",
+  },
+  {
+    fixture: "dialect-forms/script-web-address",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "the // in a web address is not the start of a comment",
+  },
+  {
+    fixture: "dialect-forms/page-link",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "a web address outside a comment is reported even if it is only a link (specs/003 edge case)",
+  },
+  {
+    fixture: "dialect-forms/unclear-quote",
+    expectExit: 1,
+    expectCodes: ["MIXED_DIALECT"],
+    why: "an unclosed quote is ambiguous, and ambiguous references are reported",
+  },
 ];
 
 let failures = 0;

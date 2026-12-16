@@ -10,9 +10,11 @@ same commit. This file drifting out of sync with reality is the single
 fastest way this repo becomes unmaintainable for the next agent.
 
 ```yaml
-repo_version: 1.3.3
-last_updated: 2026-12-03  # 1.3.3
-status: All three packages are LIVE on npm, published via trusted
+repo_version: 1.3.4
+last_updated: 2026-12-16  # 1.3.4
+status: All three packages are LIVE on npm at 1.1.0 (checked 2026-12-16).
+        Versions 1.3.1–1.3.4 of this repo are on master but NOT tagged or
+        published. All three were published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
         deleted, npm-side token revoked), and v1.2.7 confirms the fully
@@ -48,17 +50,24 @@ spec_driven_development:
                                   # clarification. No rule changed.
   constitution_path: .specify/memory/constitution.md
   specs_retrofitted: [001-design-system-foundation]
-  specs_implemented: [002-product-consumption-contract]
+  specs_implemented: [002-product-consumption-contract,
+                      003-release-1-mixed-dialect-and-bin,
+                      004-release-2-product-components,
+                      005-release-3-foundation-deprecations]
   cli_actually_run: false   # no network access when this was built — see
                              # .specify/README.md before running the real
                              # `specify` CLI against this repo
 
 packages:                     # renamed 2026-08-08 by decisions/0008.md.
-  "@tfrc/foundation": 1.2.0   # v1.3.3: DS-2B deprecation comments in
+                              # Versions in this repo. Foundation and
+                              # product are ahead of npm, which serves
+                              # 1.1.0 of all three.
+  "@tfrc/foundation": 1.2.1   # v1.3.4: MIXED_DIALECT detection gaps
+                              # (specs/003 Amdt 1). v1.3.3: DS-2B comments in
   "@tfrc/marketing":  1.1.0   # meridian.css; DS-7 PRIMITIVE_TOKEN warning
-  "@tfrc/product":    1.2.1   # rule; DS-10 .dark placeholder removed.
+  "@tfrc/product":    1.2.2   # rule; DS-10 .dark placeholder removed.
                               # v1.1.1: DS-3/4. v1.1.0: cascade layers.
-                              # @tfrc/product 1.2.1 pin bumped to 1.2.0.
+                              # @tfrc/product 1.2.2 pins foundation 1.2.1.
                               # Prior to this, all three were at 1.0.4,
                               # published via OIDC with Publishing access
                               # fully locked down (tokens disallowed at the
@@ -111,12 +120,14 @@ publishing:
 consumer_verification:          # the half of governance that runs OUTSIDE
                                 # this repo. decisions/0009.md, specs/002.
   tool: packages/foundation/bin/tfrc-verify.js   # bin name: tfrc-verify
-  invoked_by_consumers_as: "npx tfrc-verify"  # foundation 1.1.1 also exposes
-                                              # ./bin/tfrc-verify in exports;
-                                              # product shim ships in Release 2
+  invoked_by_consumers_as: "npx tfrc-verify"  # foundation exports expose
+                                              # ./bin/tfrc-verify; product 1.2.0+
+                                              # ships a shim (both unpublished)
   self_test: scripts/test-verify-consumer.js     # runs in CI
   fixtures: scripts/fixtures/consumer-*          # one per violation code;
                                                  # most deliberately broken
+  dialect_fixtures: scripts/fixtures/dialect-forms/*   # one per way of
+                                                 # referring to marketing
   rules_enforced:
     - MIXED_DIALECT       # never both dialects        (Article VI)
     - RESERVED_TOKEN      # marketing using gain/loss  (Article V)
@@ -131,6 +142,8 @@ consumer_verification:          # the half of governance that runs OUTSIDE
     - LAYER_ORDER         # utilities before base/components (decisions/0010.md)
   known_limit: RESERVED_HUE reads oklch hue only. A hex or rgb() literal
                inside a reserved band is caught merely as RAW_VALUE.
+               MIXED_DIALECT reads only the root package.json, and still
+               flags a marketing consumer that merely mentions @tfrc/product.
 
 consumers: none_yet          # see CONSUMERS.md. Two imminent: the company
                              # website (@tfrc/marketing) and the personal

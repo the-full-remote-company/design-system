@@ -1,0 +1,9 @@
+{
+  "name": "fixture-dialect-manifest-only",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@tfrc/marketing": "1.1.0",
+    "@tfrc/product": "1.2.2"
+  }
+}
