@@ -1,0 +1,26 @@
+name: process
+
+# Separate from ci.yml so that the check required on master has one clear
+# result. See decisions/0011.md.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  spec-process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the check compares with where the branch started
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the spec-driven process
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-process.js --base "$BASE"

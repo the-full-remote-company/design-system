@@ -1,6 +1,6 @@
 # ADR 0006: Adopting GitHub Spec Kit's Spec-Driven Development conventions
 
-**Status:** Accepted
+**Status:** Accepted. The hand-written tooling is superseded by 0011; the rest stands.
 **Date:** 2026-08-04
 
 ## Context

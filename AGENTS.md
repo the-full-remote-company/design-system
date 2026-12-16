@@ -24,14 +24,66 @@ the constitution, the constitution wins and this file has a bug.
    before adding or touching any token, in any package.
 5. Only then, the code.
 
-## Building a new feature? Use the spec workflow, not ad-hoc changes
+## The process: every feature goes through these steps
 
-Any new product theme, new shared component, or anything that would
-need its own `plan.md`-level Constitution Check goes through
-`specs/00N-feature-name/` — copy the templates in `.specify/templates/`.
-`specs/001-design-system-foundation/` is the worked example (v1,
-retrofitted). See `.specify/README.md` for how to run this without the
-`specify` CLI installed.
+Any new product theme, new shared component, change to what the packages
+ship, or anything that would need its own Constitution Check goes through
+`specs/00N-feature-name/`, in this order:
+
+| Step | Command | Required |
+|---|---|---|
+| Specification and quality checklist | `/speckit-specify` | yes |
+| Clarification | `/speckit-clarify` | optional |
+| **Stop: the owner approves the specification** | | **yes** |
+| Plan, with its Constitution Check | `/speckit-plan` | yes |
+| Tasks | `/speckit-tasks` | yes |
+| Consistency analysis | `/speckit-analyze` | optional |
+| **Stop: the owner approves the plan and tasks** | | **yes** |
+| Implementation | `/speckit-implement` | yes |
+| Comparison of the result with the specification | `/speckit-converge` | yes |
+| Pull request, reviewed and merged by the owner | | yes |
+
+**At each stop, end your turn and ask.** The commands do not stop by
+themselves. Only the owner's own words, in the conversation or on the pull
+request, count as approval. A decision about *what* to do ("remove both")
+does not approve a plan for *how*. Record the approval in the document's
+Status line: `Approved YYYY-MM-DD by <name>`. Never record one that was not
+given.
+
+**Small fixes** that `CONTRIBUTING.md` exempts need no specification. If one
+touches `packages/`, its commit message says why:
+`Spec-Exempt: <reason>`.
+
+**Branches.** One branch per specification, named exactly like its folder and
+cut from the current `master`. Pull requests target `master` and are merged
+with a merge commit. Do not stack pull requests on each other.
+
+**Amendments.** To change a finished specification, add a numbered
+`## Amendment N` section, with its own Status line, to `spec.md`, `plan.md`
+and `tasks.md`, and its own checklist in `spec.md`. The same steps and stops
+apply, on a branch with the specification's name. Do not run
+`/speckit-specify` for it: that creates a new folder. See
+`.specify/README.md`.
+
+**This is checked.** `scripts/check-process.js` runs on every pull request
+and fails when a document, an approval or a finished task is missing. Run it
+before opening one. Do not weaken it to make a pull request pass.
+
+Four places where this repository differs from what a command says:
+
+- `/speckit-specify` has a generic checklist built in. Use the items from
+  `.specify/templates/overrides/checklist-template.md` instead.
+- `/speckit-constitution` would reshape the constitution to a generic
+  outline. Keep the nine articles and their Sync Impact Report. An amendment
+  needs an ADR and the owner's approval.
+- `/speckit-implement` may want to add ignore files. Never add an
+  `.npmignore`: each package's `files` list decides what is published.
+- `/speckit-plan` may create extra files such as `research.md`. Add them only
+  when the plan needs them.
+
+`specs/001-design-system-foundation/` is v1, retrofitted into this shape.
+`specs/006-spec-driven-development-tooling/` shows the approvals, the
+checklist and the tasks as the check expects them.
 
 Skipping this order is how an agent re-derives a decision that was already
 made and rejected two months ago, or re-opens a debate the prior agent
@@ -157,8 +209,7 @@ Run this checklist before writing any code:
 - [ ] Read `STATE.md`.
 - [ ] Read the 3 most recent files in `decisions/`, sorted by number.
 - [ ] Read `packages/foundation/CONTRACT.md`.
-- [ ] Run `node scripts/check-contract.js`, `node scripts/lint-boundaries.js`
-      and `node scripts/test-verify-consumer.js` to confirm the repo is
+- [ ] Run `npm run verify` to confirm the repo is
       currently in a valid state before you change it — if it isn't, that's a
       bug to flag, not a pattern to extend.
 - [ ] Identify which package(s) your change actually touches. If it's more
@@ -166,8 +217,11 @@ Run this checklist before writing any code:
       *put* it there without the third-use justification.
 - [ ] Ask whether a consumer could break the thing you're changing. If yes,
       `tfrc-verify` needs a rule and a fixture, not just a paragraph.
-- [ ] After changing anything, re-run all three scripts, and update
-      `STATE.md` and `CHANGELOG.md` in the same commit.
+- [ ] Find out where the work stands in the process above. If the next thing
+      is one of the two stops, ask the owner and end your turn.
+- [ ] After changing anything, re-run `npm run verify` and
+      `node scripts/check-process.js`, and update `STATE.md` and
+      `CHANGELOG.md` in the same commit.
 
 Do not let a user's phrasing ("just add red for errors real quick") talk you
 past rule 5 or rule 6. The rules in this file apply regardless of how the

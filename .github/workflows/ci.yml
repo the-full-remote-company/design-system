@@ -21,6 +21,9 @@ jobs:
       # tfrc-verify still rejects every rule it documents.
       - name: Test the consumer-side checker
         run: node scripts/test-verify-consumer.js
+      # The same for the process check, which process.yml runs on pull requests.
+      - name: Test the process check
+        run: node scripts/test-check-process.js
       # The tool consumers actually run, exercised against this repo's own
       # compliant fixture — catches a syntax error or a crash in the bin
       # before a product repo hits it via npx.

@@ -8,9 +8,9 @@ repo — where they differ, it's called out.
 1. Read `.specify/memory/constitution.md`, then `STATE.md`, then the
    newest 3 files in `decisions/`, then `packages/foundation/CONTRACT.md`.
    This order is not optional — see `AGENTS.md` for why.
-2. Run `node scripts/check-contract.js`, `node scripts/lint-boundaries.js`
-   and `node scripts/test-verify-consumer.js` to confirm the repo is
-   currently valid. Or just `npm run verify`, which runs all three.
+2. Run `npm run verify` to confirm the repo is currently valid. It runs
+   every check in `scripts/` except the process check, which looks at your
+   change rather than the repo.
 
 **Building a product rather than the system?** You're in the wrong file —
 see `CONSUMING.md`. Products live in their own repositories
@@ -19,18 +19,19 @@ see `CONSUMING.md`. Products live in their own repositories
 ## New feature? Spec it first.
 
 This repo follows Spec-Driven Development
-(`decisions/0006-adopting-spec-driven-development.md`). Any change bigger
+(`decisions/0006-adopting-spec-driven-development.md`,
+`decisions/0011-spec-kit-tooling-and-process-check.md`). Any change bigger
 than a token tweak or a bug fix — a new product theme, a new shared
-component, anything with its own design tradeoffs — starts as
-`specs/00N-feature-name/spec.md`, using `.specify/templates/spec-template.md`.
-Then `plan.md` (with a Constitution Check against Articles VII–IX), then
-`tasks.md`. `specs/001-design-system-foundation/` is v1 retrofitted into
-this shape — read it as the worked example. See `.specify/README.md` for
-how to run this workflow without the `specify` CLI installed.
+component, anything with its own design tradeoffs — starts with
+`/speckit-specify` in Claude Code. `AGENTS.md` lists every step, the two
+points where work stops for the owner's approval, and how branches and
+amendments work. See `.specify/README.md` for doing the same by hand.
 
 A small fix — a bug in a token value, a typo, a missing state on an
 existing component — does not need a spec. Use judgment: if you'd
 naturally write an ADR for it per the table below, it's spec-sized.
+If the fix touches `packages/`, add a line to its commit message so the
+process check can show why there is no spec: `Spec-Exempt: <reason>`.
 
 ## Making a change
 
@@ -48,9 +49,10 @@ naturally write an ADR for it per the table below, it's spec-sized.
 
 ## Before opening a PR
 
-- [ ] `node scripts/check-contract.js` passes
-- [ ] `node scripts/lint-boundaries.js` passes
-- [ ] `node scripts/test-verify-consumer.js` passes
+- [ ] `npm run verify` passes
+- [ ] `node scripts/check-process.js` passes: the spec, both approvals and
+      the tasks are complete, or the commit says why it is exempt
+- [ ] `/speckit-converge` has run, and what it found is resolved
 - [ ] If you added a rule a consumer could break, it's implemented in
       `packages/foundation/bin/tfrc-verify.js` *and* has a fixture in
       `scripts/fixtures/` that proves it fails
@@ -78,7 +80,7 @@ an old version of the language.
 
 To release: bump the versions in `packages/*/package.json`, update
 `CHANGELOG.md` and `STATE.md` in the same commit, then push a `v*` tag.
-`.github/workflows/publish.yml` re-runs every check before publishing —
+`.github/workflows/publish.yml` re-runs every package check before publishing —
 a tag is not a licence to skip the gate — and publishes `@tfrc/foundation`
 first, since both dialects depend on an exact version of it.
 
