@@ -145,6 +145,7 @@ action this session cannot supply.
 - [ ] **T027** Prove SC-001 the only way it can be proven — have someone
       who has not read this repo build a styled page from `CONSUMING.md`
       alone. Until then, SC-001 is asserted, not measured.
+      **Open:** needs a person from outside this project.
 - [x] **T028** Done 2026-08-31. Migrated off the long-lived `NPM_TOKEN` to
       npm's trusted publishing (OIDC), following the plan below with two
       real deviations along the way — recorded because the plan as

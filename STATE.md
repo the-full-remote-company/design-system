@@ -10,10 +10,10 @@ same commit. This file drifting out of sync with reality is the single
 fastest way this repo becomes unmaintainable for the next agent.
 
 ```yaml
-repo_version: 1.3.6
-last_updated: 2026-12-17  # 1.3.6
+repo_version: 1.3.7
+last_updated: 2026-12-17  # 1.3.7
 status: All three packages are LIVE on npm at 1.1.0 (checked 2026-12-16).
-        Versions 1.3.1–1.3.6 of this repo are on master but NOT tagged or
+        Versions 1.3.1–1.3.7 of this repo are NOT tagged or
         published. All three were published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
@@ -46,17 +46,23 @@ status: All three packages are LIVE on npm at 1.1.0 (checked 2026-12-16).
 
 spec_driven_development:
   adopted: true
-  constitution_version: 1.0.1     # PATCH: identifier rename + Article II
-                                  # clarification. No rule changed.
+  constitution_version: 1.0.2     # PATCH: path of the plan template.
+                                  # No rule changed.
   constitution_path: .specify/memory/constitution.md
   specs_retrofitted: [001-design-system-foundation]
   specs_implemented: [002-product-consumption-contract,
                       003-release-1-mixed-dialect-and-bin,
                       004-release-2-product-components,
-                      005-release-3-foundation-deprecations]
-  cli_actually_run: false   # no network access when this was built — see
-                             # .specify/README.md before running the real
-                             # `specify` CLI against this repo
+                      005-release-3-foundation-deprecations,
+                      006-spec-driven-development-tooling]
+  spec_kit_version: 1.5.1   # generated files are committed; update them as
+                             # .specify/README.md says. decisions/0011.md
+  our_templates: .specify/templates/overrides/
+  process_check: scripts/check-process.js   # on every pull request, in
+                             # .github/workflows/process.yml
+  self_test: scripts/test-check-process.js
+  required_on_master: false  # the owner still has to require a pull request
+                             # and both checks: specs/006 T024
 
 packages:                     # renamed 2026-08-08 by decisions/0008.md.
                               # Versions in this repo. Foundation and
@@ -239,10 +245,6 @@ known_gaps:                      # intentionally out of scope, not
     the product doesn't exist. Needs its own spec, and an ADR amending
     Article VIII if it needs a platform-neutral token source. See
     decisions/0007.md's Alternatives before "just adding a JSON export".
-  - the actual `specify` CLI has never been run against this repo (no
-    network access when it was built) — .specify/ was hand-authored to
-    match documented conventions; see .specify/README.md before running
-    the real CLI, especially regarding memory/constitution.md
   - SC-001 of specs/002 is asserted, not measured: nobody unfamiliar with
     this repo has yet built a page from CONSUMING.md alone
 ```

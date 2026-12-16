@@ -13,6 +13,8 @@
     "check:contract": "node scripts/check-contract.js",
     "lint:boundaries": "node scripts/lint-boundaries.js",
     "test:verify-consumer": "node scripts/test-verify-consumer.js",
-    "verify": "npm run check:contract && npm run lint:boundaries && npm run test:verify-consumer"
+    "check:process": "node scripts/check-process.js",
+    "test:check-process": "node scripts/test-check-process.js",
+    "verify": "npm run check:contract && npm run lint:boundaries && npm run test:verify-consumer && npm run test:check-process"
   }
 }

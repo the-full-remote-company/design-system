@@ -1,70 +1,131 @@
 # Feature Specification: [FEATURE NAME]
 
-**Branch:** `[###-feature-name]` | **Date:** [DATE] | **Status:** Draft
-**Input:** [the raw feature description this spec was generated from]
+**Feature Branch**: `[###-feature-name]`
 
-## Guardrails for whoever writes this document
+**Created**: [DATE]
 
-- Focus on **WHAT** the feature needs to do and **WHY** — never **HOW**.
-  No tech stack, no package names, no CSS, no framework mentions here.
-  That's `plan.md`'s job.
-- Written for a stakeholder who has never opened this repo — a designer,
-  a PM, a founder. If a sentence only makes sense to someone who's read
-  `ARCHITECTURE.md`, it belongs in the plan, not here.
-- Mark real ambiguity with `[NEEDS CLARIFICATION: specific question]`.
-  Don't guess at something the input didn't specify. Maximum 3 markers —
-  if you need more than 3, the feature description was too vague to spec
-  yet; go back and ask before writing more of this document.
-- Every functional requirement must be independently testable. If you
-  can't imagine the test, the requirement isn't specific enough yet.
-- Remove any optional section below that doesn't apply. Don't leave a
-  heading with "N/A" under it.
+**Status**: Draft
 
----
+**Input**: User description: "$ARGUMENTS"
 
 ## User Scenarios & Testing *(mandatory)*
 
-### Primary story
-[One paragraph: who is doing what, and why they need it]
+<!--
+  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
+  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
+  you should still have a viable MVP (Minimum Viable Product) that delivers value.
 
-### Acceptance scenarios
-1. **Given** [starting state], **When** [action], **Then** [outcome]
-2. **Given** [starting state], **When** [action], **Then** [outcome]
+  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
+  Think of each story as a standalone slice of functionality that can be:
+  - Developed independently
+  - Tested independently
+  - Deployed independently
+  - Demonstrated to users independently
+-->
 
-### Edge cases
+### User Story 1 - [Brief Title] (Priority: P1)
+
+[Describe this user journey in plain language]
+
+**Why this priority**: [Explain the value and why it has this priority level]
+
+**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+
+**Acceptance Scenarios**:
+
+1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+
+---
+
+### User Story 2 - [Brief Title] (Priority: P2)
+
+[Describe this user journey in plain language]
+
+**Why this priority**: [Explain the value and why it has this priority level]
+
+**Independent Test**: [Describe how this can be tested independently]
+
+**Acceptance Scenarios**:
+
+1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+
+---
+
+### User Story 3 - [Brief Title] (Priority: P3)
+
+[Describe this user journey in plain language]
+
+**Why this priority**: [Explain the value and why it has this priority level]
+
+**Independent Test**: [Describe how this can be tested independently]
+
+**Acceptance Scenarios**:
+
+1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+
+---
+
+[Add more user stories as needed, each with an assigned priority]
+
+### Edge Cases
+
+<!--
+  ACTION REQUIRED: The content in this section represents placeholders.
+  Fill them out with the right edge cases.
+-->
+
 - What happens when [boundary condition]?
-- What happens when [conflicting/concurrent condition]?
+- How does system handle [error scenario]?
 
-## Functional Requirements *(mandatory)*
+## Requirements *(mandatory)*
 
-- **FR-001**: The system MUST [specific, testable capability]
-- **FR-002**: The system MUST [specific, testable capability]
-- **FR-003**: Users MUST be able to [specific action]
+<!--
+  ACTION REQUIRED: The content in this section represents placeholders.
+  Fill them out with the right functional requirements.
+-->
 
-*(Number sequentially. Every FR must be verifiable without reference to
-an implementation choice.)*
+### Functional Requirements
+
+- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
+- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
+- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
+- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+
+*Example of marking unclear requirements:*
+
+- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
+- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+
+### Key Entities *(include if feature involves data)*
+
+- **[Entity 1]**: [What it represents, key attributes without implementation]
+- **[Entity 2]**: [What it represents, relationships to other entities]
 
 ## Success Criteria *(mandatory)*
 
-Technology-agnostic and measurable — someone should be able to verify
-these without reading any code.
+<!--
+  ACTION REQUIRED: Define measurable success criteria.
+  These must be technology-agnostic and measurable.
+-->
 
-- **SC-001**: [quantitative — e.g. "a user completes X in under Y seconds"]
-- **SC-002**: [qualitative — e.g. "a first-time user can locate X without help"]
+### Measurable Outcomes
 
-## Key Entities *(only if the feature involves new data or content types)*
-
-- **[Entity]**: [what it represents, its key attributes, without
-  specifying storage or schema]
+- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
+- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
+- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
+- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
 
 ## Assumptions
 
-Document any reasonable default you chose in place of a
-`[NEEDS CLARIFICATION]` marker, and why it was reasonable given the input.
+<!--
+  ACTION REQUIRED: The content in this section represents placeholders.
+  Fill them out with the right assumptions based on reasonable defaults
+  chosen when the feature description did not specify certain details.
+-->
 
-## Review Checklist
-
-Run `.specify/templates/checklist-template.md` against this document
-before moving to `/speckit.plan` (or, without the CLI, before writing
-`plan.md` by hand). Do not proceed with unresolved
-`[NEEDS CLARIFICATION]` markers.
+- [Assumption about target users, e.g., "Users have stable internet connectivity"]
+- [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
+- [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
+- [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]

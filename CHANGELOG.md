@@ -4,6 +4,22 @@ All notable changes to this repo. Each package also carries its own
 version in `package.json` and in `STATE.md`; this file is the human-
 readable narrative across all of them.
 
+## 1.3.7 — 2026-12-17
+
+How this repo is worked on (`specs/006`, `decisions/0011.md`). No package changes, and nothing
+to do for consumers.
+
+- **Added** Spec Kit 1.5.1's commands for Claude Code (`/speckit-specify` and eight others). Our
+  templates moved to `.specify/templates/overrides/`, where its installer leaves them alone.
+- **Added** `scripts/check-process.js`, run on every pull request. It fails when a change to the
+  packages has no complete specification, approval or task list. A small fix can be exempted with
+  `Spec-Exempt: <reason>` in its commit message.
+- **Changed** `AGENTS.md`: the steps, the two approval points, branches and amendments.
+- **Changed** the constitution to 1.0.2: the path of the plan template. No rule changed.
+- **Fixed** the original tasks of `specs/004`, which were finished but never ticked.
+
+---
+
 ## 1.3.6 — 2026-12-17
 
 Amendment 1 to Release 3 of the consumer-driven fix series (`specs/005`).

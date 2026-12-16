@@ -3,3 +3,4 @@ dist/
 .DS_Store
 *.log
 tfrc-design-system.sonnet.md
+.claude/settings.local.json

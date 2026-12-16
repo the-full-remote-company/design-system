@@ -7,7 +7,7 @@ the same time, without either one dragging on the other.
 ```
 @tfrc/foundation      ← tokens, contract, reset, tfrc-verify. Nothing user-facing.
    ├── @tfrc/marketing ← persuade a stranger once. Expressive, desktop-first, ~14 components.
-   └── @tfrc/product   ← serve a returning user for years. Restrained, mobile-first, ~23 components.
+   └── @tfrc/product   ← serve a returning user for years. Restrained, mobile-first, 9 component families.
                           └── themes/finance.css  ← the first product theme.
 ```
 
@@ -44,20 +44,21 @@ they encode is one of intent — see `decisions/0008.md`.)*
    whatever, touches this repo next.
 
 This repo follows GitHub's [Spec-Driven Development](https://github.com/github/spec-kit)
-methodology (`decisions/0006.md`). New features go through
-`specs/00N-feature-name/` using the templates in `.specify/templates/`.
+methodology (`decisions/0006.md`, `decisions/0011.md`). New features start
+with `/speckit-specify` in Claude Code and go through
+`specs/00N-feature-name/`. `AGENTS.md` lists the steps.
 
 ## Packages
 
 | Package | What it's for | Version |
 |---|---|---|
-| `@tfrc/foundation` | Color ramps, spacing base, reset, the token contract, and `tfrc-verify` | 1.0.0 |
-| `@tfrc/marketing` | The marketing dialect — corporate site, campaigns, careers | 1.0.0 |
-| `@tfrc/product` | The product dialect. Every product themes over this; none forks it. | 1.0.0 |
+| `@tfrc/foundation` | Color ramps, spacing base, reset, the token contract, and `tfrc-verify` | 1.2.2 |
+| `@tfrc/marketing` | The marketing dialect — corporate site, campaigns, careers | 1.1.0 |
+| `@tfrc/product` | The product dialect. Every product themes over this; none forks it. | 1.2.4 |
 
 All three are MIT-licensed and published to the public npm registry under
-the `@tfrc` scope (`decisions/0009.md`). **Not yet actually published** —
-see `STATE.md`'s open risks.
+the `@tfrc` scope (`decisions/0009.md`). The versions above are the ones in
+this repo. npm may serve older ones: see `STATE.md`.
 
 ## Quick start
 
@@ -65,9 +66,10 @@ see `STATE.md`'s open risks.
 node scripts/check-contract.js        # every dialect satisfies the token contract
 node scripts/lint-boundaries.js       # the two dialects never import each other
 node scripts/test-verify-consumer.js  # tfrc-verify still rejects what it claims to
+node scripts/test-check-process.js    # the process check still rejects what it claims to
 ```
 
-All three are dependency-free Node — they run without `npm install`. To
+All of them are dependency-free Node — they run without `npm install`. To
 check a *consumer* repo instead, run `npx tfrc-verify` inside it.
 
 ## The rules that matter most
@@ -86,6 +88,5 @@ half of it.
 
 ## Status
 
-v1.2.0 — the two dialects renamed, all three packages made publishable, and
-consumer-side verification shipped so the boundary survives leaving this
-repo. See `STATE.md` for what is in, what is deferred, and what is at risk.
+See `STATE.md` for what is shipped, what is deferred, and what is at risk, and
+`CHANGELOG.md` for what changed in each version.

@@ -1,84 +1,111 @@
-# Implementation Plan: [FEATURE NAME]
+# Implementation Plan: [FEATURE]
 
-**Input:** `specs/[###-feature-name]/spec.md`
-**Prerequisite:** spec.md's Review Checklist passed, zero unresolved
-`[NEEDS CLARIFICATION]` markers.
+**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [spec.md](./spec.md)
 
-This is where WHAT becomes HOW. Tech stack, package touched, token
-choices, and architecture decisions all belong here — none of them
-belong in spec.md.
+**Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
+
+## Summary
+
+[Extract from feature spec: primary requirement + technical approach from research]
 
 ## Technical Context
 
-- **Package(s) touched:** [`@tfrc/foundation` | `@tfrc/marketing` | `@tfrc/product` | new theme under `@tfrc/product`]
-- **New tokens required:** [list, or "none — existing contract covers this"]
-- **New reserved-hue considerations:** [does this touch gain/loss? does
-  it claim a new product hue? check STATE.md's `product_hues_in_use`]
+<!--
+  ACTION REQUIRED: Replace the content in this section with the technical details
+  for the project. The structure here is presented in advisory capacity to guide
+  the iteration process.
+-->
 
-## Constitution Check *(Phase -1 — gate before writing any task)*
+**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
 
-Every box must be checked before `tasks.md` is written. An unchecked box
-blocks progress until either the plan changes or the exception is
-justified in Complexity Tracking below — it is never silently skipped.
+**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 
-#### Simplicity Gate (Article VII)
-- [ ] Stays within 3 top-level packages — this feature is a file inside
-      an existing package, not a new package
-- [ ] No speculative tokens or components added ahead of real, current need
+**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
 
-#### Anti-Abstraction Gate (Article VIII)
-- [ ] Uses Tailwind v4 `@theme` / native CSS custom properties directly —
-      no new abstraction layer introduced
-- [ ] Every concept has exactly one semantic token — no duplicate aliases
+**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
 
-#### Contract Gate (Article III / IV)
-- [ ] `scripts/check-contract.js` passes against the new/changed
-      `tokens.css` before this plan is considered done
-- [ ] No raw color or magic-number literal introduced in component code
+**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
 
-#### Boundary Gate (Article VI)
-- [ ] `scripts/lint-boundaries.js` passes — no new cross-import between
-      `@tfrc/marketing` and `@tfrc/product`
+**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
 
-#### Reserved Hue Gate (Article V) — *finance/product features only*
-- [ ] Does not use the gain/loss hue bands for anything but market direction
-- [ ] Any new product hue is checked against `STATE.md`'s
-      `product_hues_in_use` and the ceiling in `decisions/0005.md`
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
+
+**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+
+## Constitution Check
+
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+
+[Gates determined based on constitution file]
 
 ## Project Structure
 
-This feature lives at:
+### Documentation (this feature)
 
+```text
+specs/[###-feature]/
+├── plan.md              # This file (/speckit-plan command output)
+├── research.md          # Phase 0 output (/speckit-plan command)
+├── data-model.md        # Phase 1 output (/speckit-plan command)
+├── quickstart.md        # Phase 1 output (/speckit-plan command)
+├── contracts/           # Phase 1 output (/speckit-plan command)
+└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
 ```
-packages/[foundation|marketing|product]/src/[...]
+
+### Source Code (repository root)
+<!--
+  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
+  for this feature. Delete unused options and expand the chosen structure with
+  real paths (e.g., apps/admin, packages/something). The delivered plan must
+  not include Option labels.
+-->
+
+```text
+# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+src/
+├── models/
+├── services/
+├── cli/
+└── lib/
+
+tests/
+├── contract/
+├── integration/
+└── unit/
+
+# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+backend/
+├── src/
+│   ├── models/
+│   ├── services/
+│   └── api/
+└── tests/
+
+frontend/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   └── services/
+└── tests/
+
+# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
+api/
+└── [same as backend above]
+
+ios/ or android/
+└── [platform-specific structure: feature modules, UI flows, platform tests]
 ```
 
-*(State the actual path. Do not introduce a new top-level directory
-without a passing Simplicity Gate above and its own ADR.)*
-
-**Structure Decision:** [one sentence — which package, and why]
+**Structure Decision**: [Document the selected structure and reference the real
+directories captured above]
 
 ## Complexity Tracking
 
-*Fill only if a gate above is unchecked and the exception is justified.*
+> **Fill ONLY if Constitution Check has violations that must be justified**
 
-| Gate not met | Why it's necessary anyway | Simpler alternative rejected because |
-|---|---|---|
-| [gate] | [reason] | [alternative + why it doesn't work] |
-
-## Phase 0 — Research *(if anything is unresolved)*
-
-Document any open technical question and its resolution here before
-writing tasks. Delete this section if nothing needed research.
-
-## Phase 1 — Design Artifacts
-
-- **Token additions:** list exact token names and values, or "none"
-- **Component contracts:** class names and their states (default, hover,
-  focus-visible, active, disabled, dark)
-- **Data model** *(only if the feature introduces a new content shape)*
-
-## Ready for `/speckit.tasks`
-
-- [ ] All Constitution Check boxes are either checked or justified above
-- [ ] Phase 1 artifacts are concrete enough to derive tasks from
+| Violation | Why Needed | Simpler Alternative Rejected Because |
+|-----------|------------|-------------------------------------|
+| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
+| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |

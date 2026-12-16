@@ -1,5 +1,20 @@
 <!--
 Sync Impact Report
+Version: 1.0.1 → 1.0.2
+Ratified: 2026-08-04 | Amended: 2026-12-17
+Change type: PATCH — path only. Article VII names the plan template by its
+             path, and the template moved to .specify/templates/overrides/.
+             No article was added, removed, reversed, or altered in what it
+             requires. See decisions/0011.md.
+Modified principles: Article VII (path of the plan template)
+Added sections: none
+Removed sections: none
+Templates requiring updates:
+  ✅ .specify/templates/overrides/{spec,plan,tasks,checklist}-template.md —
+     moved from .specify/templates/, with the status and approval forms added
+  ✅ AGENTS.md, CONTRIBUTING.md, README.md, .specify/README.md, STATE.md
+Follow-up TODOs: none
+
 Version: 1.0.0 → 1.0.1
 Ratified: 2026-08-04 | Amended: 2026-08-08
 Change type: PATCH — identifier rename only. Articles I, V, VI and VII now
@@ -142,7 +157,8 @@ The shared system holds a maximum of three top-level packages:
 **theme file** under `packages/product/src/themes/`, never a fourth
 top-level package. No token, component, or configuration may be added in
 anticipation of a need that doesn't exist yet — see the "no
-future-proofing" gate in `.specify/templates/plan-template.md`. Any
+future-proofing" gate in
+`.specify/templates/overrides/plan-template.md`. Any
 proposal to exceed three packages requires its own ADR justifying the
 exception, per Article IX of `AGENTS.md` rule 7's spirit.
 
@@ -185,4 +201,4 @@ needs redesigning, not a reason to fake its input.
   constitution wins, and the conflicting document is a bug to fix in the
   same PR that notices it.
 
-**Version:** 1.0.1 | **Ratified:** 2026-08-04 | **Last amended:** 2026-08-08
+**Version:** 1.0.2 | **Ratified:** 2026-08-04 | **Last amended:** 2026-12-17
