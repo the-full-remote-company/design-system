@@ -4,11 +4,25 @@ All notable changes to this repo. Each package also carries its own
 version in `package.json` and in `STATE.md`; this file is the human-
 readable narrative across all of them.
 
+## 1.3.5 — 2026-12-16
+
+Amendment 1 to Release 2 of the consumer-driven fix series (`specs/004`). Not breaking for
+existing consumers: what it removes was never published.
+
+### `@tfrc/product` 1.2.3
+
+- **Removed** `.table`, `.dialog` and the `--color-scrim` token, all added in 1.3.2. Only one
+  product needs them, and promotion takes three (owner ruling; see `CONSUMERS.md`). The `.field`
+  extension to `select` and `textarea` stays.
+- **Docs** `README.md` and the package description now say 9 component families.
+
+---
+
 ## 1.3.4 — 2026-12-16
 
 Amendment 1 to Release 1 of the consumer-driven fix series (`specs/003`).
 No visual or token changes. No breaking changes. Not yet published: npm still
-serves 1.1.0 of all three packages, so 1.3.1–1.3.4 will reach consumers together.
+serves 1.1.0 of all three packages, so 1.3.1 onward will reach consumers together.
 
 ### `@tfrc/foundation` 1.2.1
 

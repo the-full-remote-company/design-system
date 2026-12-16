@@ -112,7 +112,7 @@ your entry stylesheet:
 The five layers, in order:
 - **`theme`** — design-system theme variables (Tailwind v4 uses this layer too)
 - **`base`** — this kit's reset and accessibility floor
-- **`components`** — this kit's component CSS (`.btn`, `.field`, `.table`, etc.)
+- **`components`** — this kit's component CSS (`.btn`, `.field`, `.pill`, etc.)
 - **`app`** — your own application styles that need to override kit components
 - **`utilities`** — utility classes (Tailwind, hand-written) that always win
 

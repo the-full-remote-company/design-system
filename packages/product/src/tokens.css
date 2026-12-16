@@ -86,9 +86,6 @@
   --color-accent-fg-line-hover: oklch(1 0 0 / 0.50);
   --color-accent-fg-hover-bg:   oklch(1 0 0 / 0.12);
 
-  /* Dialog backdrop — ramp-neutral-950 at 40% opacity. Product-only. */
-  --color-scrim: oklch(0.166 0.024 270 / 0.40);
-
   /* Component dimensions — tokenised from literal values in components.css. */
   --radius-xs:       0.375rem;   /* pill border-radius */
   --radius-icon:     0.625rem;   /* row icon tile corner */

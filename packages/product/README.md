@@ -1,11 +1,11 @@
 # @tfrc/product
 
 The product dialect of the company's visual language. Mobile-first,
-restrained, built to be used daily for years. 11 component families, 44px
+restrained, built to be used daily for years. 9 component families, 44px
 touch floor, near-zero novelty tolerance.
 
 The set is deliberately small: button, field (input/select/textarea), pill,
-amount, list, row, balance, segmented control, tabs, table, dialog. It covers
+amount, list, row, balance, segmented control, tabs. It covers
 the spine of an application UI and stops there. A product that needs
 something else builds it locally on these tokens and promotes it here on the
 third identical use (`AGENTS.md` rule 4) — the count grows from real demand,
