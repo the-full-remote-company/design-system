@@ -1,6 +1,9 @@
 # Feature Specification: Release 2 — Product Component Improvements & Token Housekeeping
 
-**Branch:** `004-release-2-product-components` | **Date:** 2026-12-03 | **Status:** Draft
+**Branch:** `004-release-2-product-components` | **Date:** 2026-12-03 | **Amended:** 2026-12-16
+**Status:** Original scope implemented (`32e2c0f`), unpublished. Amendment 1 (2026-12-16) removes
+the table and dialog components and supersedes scenarios 5–6, FR-005, FR-006 and the DS-6
+assumption below.
 **Input:** `tfrc-design-system.sonnet.md` (2026-12-02) — DS-1, DS-2 part A, DS-4 (shim + docs),
 DS-5, DS-6, DS-9, DS-10 (docs); Release 2 from the consumer-driven fixes briefing.
 
@@ -132,7 +135,65 @@ visual output of any existing component.
   product-only extensions), no reserved hue is added or removed, and the palette/theme mechanism
   is unchanged.
 
-## Review Checklist
+---
+
+## Amendment 1 — Withdraw the table and dialog components (2026-12-16)
+
+**Decision:** the owner ruled on 2026-12-16 that both components come out before release.
+
+### Why
+
+The original scope accepted them because it read `AGENTS.md` rule 4 as counting uses. One
+product, finance-manager, asked for them: 3 table uses and 4 dialog uses. The wider wording
+points to counting products instead:
+
+- Rule 4's text: "Two products doing the same thing might be a coincidence. Three is a pattern."
+- Constitution, Article VI: "third identical use across packages".
+- `packages/product/README.md`: "once a third consumer needs it".
+
+By that count each component has one of the three it needs. The briefing said to decline both in
+that case. Neither has been published, so withdrawing them now breaks no consumer. After a
+release, it would need a major version.
+
+### Acceptance scenarios
+
+10. **Given** a consumer that installs the next release,
+    **When** they look for a shared table or dialog component,
+    **Then** there is none, and the promotion record says why and what would change that.
+
+11. **Given** a form with a text input, a select and a multi-line field,
+    **When** the next release is installed,
+    **Then** all three are still styled alike (scenario 4 is unchanged).
+
+### Edge cases
+
+- finance-manager keeps its own table and dialog styles, built on the shared tokens.
+- If two more products come to need the same component, it can be added in a minor release.
+
+### Functional requirements
+
+- **FR-012**: The product package MUST NOT ship a table or dialog component, or any token used
+  only by them. This replaces FR-005 and FR-006.
+- **FR-013**: The promotion record MUST state the decision, the count by product, and the reason.
+- **FR-014**: Every remaining component MUST be unchanged.
+
+### Success criteria
+
+- **SC-006**: No shipped file or consumer-facing guide mentions the removed components or token
+  as available.
+- **SC-007**: The only change to shipped styles is the removal of those rules and that token.
+- **SC-008**: The documented component count matches the nine families that ship (SC-005).
+
+### Out of scope
+
+- Rewording rule 4 itself.
+
+**Checklist result:** [x] PASS — no open markers; each requirement is testable and traces to a
+scenario or criterion (FR-012→S10; FR-013→S10; FR-014→S11, SC-007).
+
+---
+
+## Review Checklist (original scope)
 
 - [x] Written for a non-technical stakeholder — yes; no package names, CSS, or framework mentions in requirements/scenarios
 - [x] Focused on user value, not implementation

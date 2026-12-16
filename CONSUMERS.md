@@ -48,11 +48,12 @@ documented so a future agent does not re-derive a decision already made.
 |---|---|---|---|---|
 | Select | finance-manager | 6 | Covered by `.field select` extension — no new class | 1.2.0 |
 | DatePicker | finance-manager | 7 | Covered by `.field select` / `.field input` patterns — no new class | 1.2.0 |
-| Table | finance-manager | 3 | Accepted — 3 uses meets rule-4 threshold (counts uses, not consumers; R4 confirmed) | 1.2.0 |
-| Modal | finance-manager | 4 | Accepted — 4 uses meets rule-4 threshold; ships as `.dialog` on native `<dialog>` | 1.2.0 |
+| Table | finance-manager | 3 | Declined 2026-12-16 — 1 of 3 products. Keep it local, built on the shared tokens | — |
+| Modal | finance-manager | 4 | Declined 2026-12-16 — 1 of 3 products. Keep it local, built on the shared tokens | — |
 
-Rule-4 wording: "Promote to foundation on the THIRD identical use, never earlier." Counts uses.
-These are promoted to `@tfrc/product` (not foundation — they are product-layer components).
+For these decisions, rule 4's threshold counts **products**, not uses within one product (owner
+ruling, 2026-12-16; `specs/004` Amendment 1). Table and Modal were accepted under the other
+reading and withdrawn before any release. Reconsider either when a third product needs it.
 
 ## Adding yourself
 
