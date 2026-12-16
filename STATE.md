@@ -10,10 +10,10 @@ same commit. This file drifting out of sync with reality is the single
 fastest way this repo becomes unmaintainable for the next agent.
 
 ```yaml
-repo_version: 1.3.5
-last_updated: 2026-12-16  # 1.3.5
+repo_version: 1.3.6
+last_updated: 2026-12-17  # 1.3.6
 status: All three packages are LIVE on npm at 1.1.0 (checked 2026-12-16).
-        Versions 1.3.1–1.3.5 of this repo are on master but NOT tagged or
+        Versions 1.3.1–1.3.6 of this repo are on master but NOT tagged or
         published. All three were published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
@@ -62,12 +62,13 @@ packages:                     # renamed 2026-08-08 by decisions/0008.md.
                               # Versions in this repo. Foundation and
                               # product are ahead of npm, which serves
                               # 1.1.0 of all three.
-  "@tfrc/foundation": 1.2.1   # v1.3.4: MIXED_DIALECT detection gaps
+  "@tfrc/foundation": 1.2.2   # v1.3.6: PRIMITIVE_TOKEN completed
+                              # (specs/005 Amdt 1). v1.3.4: MIXED_DIALECT detection gaps
                               # (specs/003 Amdt 1). v1.3.3: DS-2B comments in
   "@tfrc/marketing":  1.1.0   # meridian.css; DS-7 PRIMITIVE_TOKEN warning
-  "@tfrc/product":    1.2.3   # rule; DS-10 .dark placeholder removed.
+  "@tfrc/product":    1.2.4   # rule; DS-10 .dark placeholder removed.
                               # v1.1.1: DS-3/4. v1.1.0: cascade layers.
-                              # @tfrc/product 1.2.3 pins foundation 1.2.1;
+                              # @tfrc/product 1.2.4 pins foundation 1.2.2;
                               # .table/.dialog withdrawn (specs/004 Amdt 1).
                               # Prior to this, all three were at 1.0.4,
                               # published via OIDC with Publishing access
@@ -129,14 +130,19 @@ consumer_verification:          # the half of governance that runs OUTSIDE
                                                  # most deliberately broken
   dialect_fixtures: scripts/fixtures/dialect-forms/*   # one per way of
                                                  # referring to marketing
+  primitive_fixtures: scripts/fixtures/primitive-forms/*   # one per way of
+                                                 # using a primitive token
   rules_enforced:
     - MIXED_DIALECT       # never both dialects        (Article VI)
     - RESERVED_TOKEN      # marketing using gain/loss  (Article V)
     - RESERVED_REDEFINE   # consumer redefines them    (Article V)
     - RESERVED_HUE        # raw oklch in reserved band (Article V)
     - RAW_VALUE           # any raw color literal      (Article IV)
-    - PRIMITIVE_TOKEN     # var(--ramp-*) or var(--product-*) in consumer (DS-7)
-                          # WARNING in foundation 1.2.0 (exit 0); ERROR in 2.0.0
+    - PRIMITIVE_TOKEN     # var(--ramp-*) or one of the six --product-* hues, by
+                          # name, in a consumer (DS-7). WARNING now (exit 0);
+                          # ERROR in foundation 2.0.0. A new product hue must be
+                          # added to PRODUCT_HUES in the tool; the self-test checks.
+                          # Still fires on a name in a comment: settle before 2.0.0.
     - VERSION_PIN         # non-exact @tfrc/* dep      (specs/002 FR-002)
     - NO_MANIFEST         # no package.json to read    (precondition)
     - NO_DIALECT          # neither dialect present    (precondition)

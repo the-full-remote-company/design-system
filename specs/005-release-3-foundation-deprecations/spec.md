@@ -1,6 +1,8 @@
 # Feature Specification: Release 3 — Foundation Deprecations & Primitive-Token Warning
 
-**Branch:** `005-release-3-foundation-deprecations` | **Date:** 2026-12-03 | **Status:** Draft
+**Branch:** `005-release-3-foundation-deprecations` | **Date:** 2026-12-03 | **Amended:** 2026-12-16
+**Status:** Original scope implemented (`aeb429a`), unpublished. Amendment 1 approved
+and implemented 2026-12-17, unpublished.
 **Input:** `tfrc-design-system.sonnet.md` (2026-12-02) — DS-2 part B, DS-7 (warning tier),
 DS-10 (`.dark` placeholder removal); Release 3 from the consumer-driven fixes briefing.
 
@@ -118,12 +120,131 @@ changing any visual output:
 - DS-10 dark-mode: only the placeholder removal ships here. All other DS-10
   items shipped in Release 2.
 
-## Review Checklist
+---
+
+## Amendment 1 — Finish the primitive-token warning (2026-12-16)
+
+**Status:** Approved by the owner on 2026-12-17. Designed in `plan.md` and broken down in
+`tasks.md`, under the same heading. Implemented 2026-12-17.
+
+### Why
+
+A check on 2026-12-16 found the original scope in place and working, with the gaps below. The
+warning becomes an error in the next major version, so consumers need it to be complete, explained
+and tested before then. Nothing from this release has been published yet.
+
+| Observed on `4b87a9f` | Expected | Actual |
+|---|---|---|
+| A reference split over several lines: `var(`, then `--product-capital` on the next line | warning | nothing |
+| Two different primitive tokens on one line | both named | only the first is named |
+| The advice given for `--product-*` | a replacement that exists | points to `CONTRACT.md`, which has no equivalent |
+| A consumer's own `--product-card-gap` | nothing | a misleading warning |
+| The violation table in `CONSUMING.md` | explains the warning | does not mention it |
+| The check list in `tfrc-verify --help` | lists the check | does not mention it |
+| A test for `--ramp-*` (scenario 4) | exists | none; works when tried by hand |
+| A test for `tfrc-allow-raw` on a primitive token (FR-005) | exists | none; works when tried by hand |
+| `tasks.md` | shows what was done | all 16 tasks unticked |
+
+### Additional acceptance scenarios
+
+7. **Given** a consumer stylesheet with a primitive-token reference split over several lines,
+   **When** the developer runs the verification tool,
+   **Then** it prints the warning with the line where the reference starts, and exits with code 0.
+
+8. **Given** one line that references two different primitive tokens,
+   **When** the developer runs the tool,
+   **Then** each token is named in a warning.
+
+9. **Given** a warning about a product hue,
+   **When** the developer reads it,
+   **Then** it directs them to the active theme's identity color, not to a list without an equivalent.
+
+10. **Given** a warning about a palette ramp,
+    **When** the developer reads it,
+    **Then** it directs them to the public token contract, as it does today.
+
+11. **Given** a developer who has just seen the warning,
+    **When** they look it up in the consumer guide or the tool's help,
+    **Then** they find what it means, how to fix it, that it does not fail the build today, and which
+    version turns it into an error.
+
+12. **Given** a consumer with its own variable whose name merely begins like a product hue,
+    **When** the developer runs the tool,
+    **Then** no warning is printed for it.
+
+### Additional edge cases
+
+- An approved exception on the line before a split reference, or on the line where it starts, covers
+  that reference. It is still counted in the summary.
+- An approved exception covers every primitive token on its line.
+- A token named only in a comment may still raise the warning. The original edge case stands: this is
+  accepted while the check is only a warning. It must be reconsidered before it becomes an error.
+
+### Additional functional requirements
+
+- **FR-009**: The warning MUST be raised for a reference split over several lines, and MUST report
+  the line where it starts. This clarifies FR-002.
+- **FR-010**: Each different primitive token on a line MUST be named in a warning.
+- **FR-011**: The advice MUST match the kind of token: product hues point to the theme's identity
+  color, palette ramps to the public contract.
+- **FR-012**: The consumer guide and the tool's help MUST describe the warning, its fix, its effect on
+  the exit code, and the version that makes it an error.
+- **FR-013**: Palette ramps, split references, several tokens on one line, the advice for each kind,
+  and the approved exception MUST each have an automated test.
+- **FR-014**: The original task list MUST be ticked only where each task is re-checked against the
+  code. Evidence that cannot be recovered MUST be noted, not assumed.
+- **FR-015**: For product hues, the warning MUST fire only for the names the system defines, not for
+  every name with the same beginning. This narrows FR-002 (owner decision, 2026-12-17). An automated
+  test MUST fail if the tool's names and the defined names differ. Palette ramps are unchanged.
+
+### Additional success criteria
+
+- **SC-005**: Every "Actual" in the table above matches its "Expected".
+- **SC-006**: Tests for behavior that is wrong today are observed failing before the fix and passing
+  after it.
+- **SC-007**: Every test that exists today passes unmodified, and no exit code changes.
+
+### Amendment assumptions
+
+- **Theme identity color.** A consumer that uses no theme has no such color. The advice must say that
+  it comes from the theme, and the guide must say to ask for a token when no theme fits.
+- **Versions.** Foundation 1.2.1 and product 1.2.3 are on `master`, unpublished. `plan.md` settles the
+  next numbers.
+- **No ADR.** This completes an existing check. It does not change the contract, the reserved hues or
+  the theme mechanism (`AGENTS.md` rule 7).
+
+### Out of scope
+
+- Turning the warning into an error, and removing the deprecated definitions. Both belong to the next
+  major version.
+- Ignoring tokens named in comments (see edge cases).
+- The contrast work (DS-8, Release 4).
+
+### Amendment review checklist
+
+- [x] Requirements describe outcomes; literal code appears only in the evidence table
+- [x] No `[NEEDS CLARIFICATION]` markers remain
+- [x] Every requirement is testable; success criteria are measurable
+- [x] Scenarios use Given/When/Then and are unambiguous
+- [x] Every requirement traces to a scenario or criterion (FR-009→S7; FR-010→S8; FR-011→S9,S10;
+  FR-012→S11; FR-013→SC-006; FR-014→SC-005; FR-015→S12)
+- [x] Edge cases documented; no speculative requirements
+- [x] Nothing implies a 4th package (Article VII) or reuses the reserved hues (Article V)
+
+**Result:** [x] PASS — approved 2026-12-17
+
+---
+
+## Review Checklist (original scope)
+
+Corrected 2026-12-16: two boxes below were ticked although the scenarios and requirements name
+specific files and tokens. They are now unticked. The wording stays as the record of what was built.
+
 
 - [x] Written for a non-technical stakeholder
 - [x] Focused on user value, not implementation
-- [x] Zero package/framework/CSS mentions in FR/SC/scenario sections
-- [x] Zero specific token names or hex/oklch values in FR/SC/scenario sections
+- [ ] Zero package/framework/CSS mentions in FR/SC/scenario sections
+- [ ] Zero specific token names or hex/oklch values in FR/SC/scenario sections
 - [x] No `[NEEDS CLARIFICATION]` markers
 - [x] Every FR is independently testable
 - [x] Success criteria are measurable and technology-agnostic

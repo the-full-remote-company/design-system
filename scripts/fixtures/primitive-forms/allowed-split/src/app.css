@@ -1,0 +1,4 @@
+/* tfrc-allow-raw: chart series needs a fixed hue */
+.a { color: var(
+  --product-capital
+); }
