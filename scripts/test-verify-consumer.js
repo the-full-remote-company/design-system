@@ -16,6 +16,7 @@
 "use strict";
 
 const { spawnSync } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -222,6 +223,79 @@ const cases = [
     expectCodes: ["MIXED_DIALECT"],
     why: "an unclosed quote is ambiguous, and ambiguous references are reported",
   },
+  // specs/005 Amendment 1: the forms a primitive-token reference can take.
+  {
+    fixture: "primitive-forms/ramp",
+    expectExit: 0,
+    expectCodes: ["PRIMITIVE_TOKEN"],
+    primitiveTokenWarnCount: 1,
+    expectText: ["CONTRACT.md"],
+    forbidText: ["--theme-product-hue"],
+    why: "a palette ramp has public equivalents, so the advice names the contract",
+  },
+  {
+    fixture: "primitive-forms/product-advice",
+    expectExit: 0,
+    expectCodes: ["PRIMITIVE_TOKEN"],
+    primitiveTokenWarnCount: 1,
+    expectText: ["--theme-product-hue"],
+    forbidText: ["CONTRACT.md"],
+    why: "a product hue has no equivalent in the contract, so the advice names the theme's identity color",
+  },
+  {
+    fixture: "primitive-forms/split-reference",
+    expectExit: 0,
+    expectCodes: ["PRIMITIVE_TOKEN"],
+    primitiveTokenWarnCount: 1,
+    expectText: ["src/app.css:2"],
+    why: "a line break inside var() does not change what it references, and the reported line is where it starts",
+  },
+  {
+    fixture: "primitive-forms/two-on-line",
+    expectExit: 0,
+    expectCodes: ["PRIMITIVE_TOKEN"],
+    primitiveTokenWarnCount: 2,
+    expectText: ["var(--product-capital)", "var(--ramp-neutral-50)"],
+    why: "each different primitive token on a line is named",
+  },
+  {
+    fixture: "primitive-forms/same-token-twice",
+    expectExit: 0,
+    expectCodes: ["PRIMITIVE_TOKEN"],
+    primitiveTokenWarnCount: 1,
+    why: "repeating one token on a line adds nothing to fix",
+  },
+  {
+    fixture: "primitive-forms/allowed",
+    expectExit: 0,
+    expectCodes: [],
+    primitiveTokenWarnCount: 0,
+    expectText: ["1 explicitly-allowed"],
+    why: "tfrc-allow-raw replaces the warning with a counted allowance",
+  },
+  {
+    fixture: "primitive-forms/allowed-two-on-line",
+    expectExit: 0,
+    expectCodes: [],
+    primitiveTokenWarnCount: 0,
+    expectText: ["2 explicitly-allowed"],
+    why: "one annotation covers every primitive token on the line, and each is counted",
+  },
+  {
+    fixture: "primitive-forms/allowed-split",
+    expectExit: 0,
+    expectCodes: [],
+    primitiveTokenWarnCount: 0,
+    expectText: ["1 explicitly-allowed"],
+    why: "an annotation covers a split reference that starts on the next line",
+  },
+  {
+    fixture: "primitive-forms/own-name",
+    expectExit: 0,
+    expectCodes: [],
+    primitiveTokenWarnCount: 0,
+    why: "a consumer's own variable is not ours just because its name starts the same way",
+  },
 ];
 
 let failures = 0;
@@ -248,6 +322,13 @@ for (const c of cases) {
     }
   }
 
+  for (const text of c.expectText || []) {
+    if (!output.includes(text)) problems.push(`expected "${text}" in output`);
+  }
+  for (const text of c.forbidText || []) {
+    if (output.includes(text)) problems.push(`unexpected "${text}" in output`);
+  }
+
   if (problems.length) {
     failures++;
     console.error(`✗ ${c.fixture} — ${c.why}`);
@@ -265,6 +346,39 @@ if (!`${hatch.stdout}${hatch.stderr}`.includes("tfrc-allow-raw")) {
   console.error("✗ consumer-raw-value — an allowed raw value must still be reported and counted, never accepted silently");
 } else {
   console.log("✓ consumer-raw-value — tfrc-allow-raw allowance is reported, not silent");
+}
+
+// A code the tool can print but the guide does not explain leaves a consumer
+// with nowhere to look it up (specs/005 Amendment 1, FR-012).
+const source = fs.readFileSync(BIN, "utf8");
+const guide = fs.readFileSync(path.join(ROOT, "CONSUMING.md"), "utf8");
+const codes = [...new Set([...source.matchAll(/\b(?:violation|warn)\(\s*"([A-Z_]+)"/g)].map((m) => m[1]))];
+const undocumented = codes.filter((code) => !guide.includes(`| \`${code}\` |`));
+if (!codes.length || undocumented.length) {
+  failures++;
+  console.error(`✗ CONSUMING.md — every code the tool can print must be in its table; missing: ${undocumented.join(", ") || "could not read any code from the tool"}`);
+} else {
+  console.log(`✓ CONSUMING.md — explains all ${codes.length} codes the tool can print`);
+}
+
+const help = spawnSync(process.execPath, [BIN, "--help"], { encoding: "utf8" });
+if (!/primitive tokens/.test(help.stdout)) {
+  failures++;
+  console.error("✗ --help — must list the primitive-token check");
+} else {
+  console.log("✓ --help — lists the primitive-token check");
+}
+
+// The tool carries its own list of product hues because it must run without
+// @tfrc/product installed. This keeps that list honest (FR-015).
+const productTokens = fs.readFileSync(path.join(ROOT, "packages", "product", "src", "tokens.css"), "utf8");
+const defined = [...productTokens.matchAll(/^\s*--product-([a-z0-9-]+)\s*:/gm)].map((m) => m[1]).sort();
+const listed = ((/const PRODUCT_HUES = \[([^\]]*)\]/.exec(source) || [])[1] || "").match(/[a-z0-9-]+/g) || [];
+if (!defined.length || defined.join() !== [...listed].sort().join()) {
+  failures++;
+  console.error(`✗ PRODUCT_HUES — tool lists [${listed.join(", ")}], packages/product/src/tokens.css defines [${defined.join(", ")}]`);
+} else {
+  console.log(`✓ PRODUCT_HUES — matches the ${defined.length} hues @tfrc/product defines`);
 }
 
 if (failures) {

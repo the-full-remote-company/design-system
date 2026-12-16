@@ -4,6 +4,29 @@ All notable changes to this repo. Each package also carries its own
 version in `package.json` and in `STATE.md`; this file is the human-
 readable narrative across all of them.
 
+## 1.3.6 — 2026-12-17
+
+Amendment 1 to Release 3 of the consumer-driven fix series (`specs/005`).
+No visual or token changes. Not breaking: no exit code changes.
+
+### `@tfrc/foundation` 1.2.2
+
+- **Fixed** `tfrc-verify` PRIMITIVE_TOKEN missing a `var()` split over several lines, and naming
+  only the first of several primitive tokens on a line.
+- **Changed** PRIMITIVE_TOKEN to match the six product hues by name instead of everything starting
+  with `--product-`. A consumer's own `--product-card-gap` is no longer flagged.
+- **Changed** the advice for product hues to `--theme-product-hue`. It pointed to `CONTRACT.md`,
+  which has no equivalent.
+- **Docs** `CONSUMING.md` and `--help` now explain PRIMITIVE_TOKEN.
+- **Added** nine fixtures in `scripts/fixtures/primitive-forms/`, and self-tests that every code the
+  tool prints is in `CONSUMING.md` and that its hue names match `@tfrc/product`.
+
+### `@tfrc/product` 1.2.4
+
+Pin bumped `@tfrc/foundation` from `1.2.1` to `1.2.2`. No product source changes.
+
+---
+
 ## 1.3.5 — 2026-12-16
 
 Amendment 1 to Release 2 of the consumer-driven fix series (`specs/004`). Not breaking for

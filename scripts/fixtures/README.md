@@ -37,6 +37,10 @@ could hide a failure to detect another. Three of them, `comment-disabled-import`
 `comment-public-link` and `lint-message`, only mention the dialect and must pass.
 The rest must fail.
 
+`primitive-forms/` does the same for `PRIMITIVE_TOKEN` (`specs/005`, Amendment 1).
+All of them exit 0, because the code is a warning until foundation 2.0.0. Their cases
+check how many warnings appear and what the message says.
+
 Between them these fixtures cover every violation code the tool can emit —
 `consumer-reserved-color` covers two, the rest one each — and
 `test-verify-consumer.js` asserts the exact codes for every fixture. Adding

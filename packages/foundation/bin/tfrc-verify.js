@@ -106,6 +106,7 @@ if (args.includes("--help") || args.includes("-h")) {
       "  3. no raw values           — every color resolves through a named token",
       "  4. pinned version          — every @tfrc/* dependency is an exact version",
       "  5. layer order             — an @layer statement never lists utilities before base/components",
+      "  6. primitive tokens        — warning only: --ramp-* and product hues are not for direct use",
       "",
       "Exit codes: 0 compliant, 1 violations found, 2 usage error.",
     ].join("\n")
@@ -207,12 +208,18 @@ const OKLCH_LITERAL = /\boklch\(\s*([0-9.]+%?)\s+([0-9.]+%?)\s+([0-9.]+)/g;
 // `components`/`base` in a single line, so only that form is checked here.
 const LAYER_STATEMENT = /@layer\s+([a-zA-Z0-9_-]+(?:\s*,\s*[a-zA-Z0-9_-]+)+)\s*;/g;
 
-// DS-7: primitive palette tokens that consumers should never reference directly.
-// Use a semantic token from CONTRACT.md instead. `--ramp-*` names are internal
-// to the foundation palette; `--product-*` names are owned by @tfrc/product, not
-// part of the shared public contract. Direct use is fragile across major releases.
-// Warning in foundation 1.2.0 (exit code unchanged); error in foundation 2.0.0.
-const PRIMITIVE_TOKEN_USE = /var\(\s*--(ramp|product)-[a-zA-Z0-9_-]+/;
+// DS-7, specs/005: primitive tokens that consumers should never reference
+// directly, because they may change or disappear in a major release.
+// `--ramp-*` is internal to the foundation palette. `--product-*` hues belong to
+// @tfrc/product and reach consumers through a theme. Hues are matched by name,
+// not prefix, so a consumer's own `--product-card-gap` is left alone;
+// scripts/test-verify-consumer.js fails if this list and product's differ.
+// A warning (exit code unchanged) until foundation 2.0.0 makes it an error.
+const PRODUCT_HUES = ["capital", "estate", "lending", "insight", "legal", "market"];
+const PRIMITIVE_TOKEN_USE = new RegExp(
+  `var\\(\\s*(--ramp-[a-zA-Z0-9_-]+|--product-(?:${PRODUCT_HUES.join("|")})(?![a-zA-Z0-9_-]))`,
+  "g"
+);
 
 // DS-3, specs/003 Amendment 1: a source-level marketing reference counts only
 // when it loads the package, not when a comment, lint pattern, or sentence
@@ -388,6 +395,32 @@ for (const file of files) {
     referencedInSource.marketing.push(`${rel}:${lineNo}`);
   }
 
+  /* --- Check 6: primitive token use (DS-7) --- */
+  // Matched across the whole file, so a line break inside var() hides nothing.
+  const reported = new Set();
+  let lineNo = 1;
+  let counted = 0;
+  for (const match of content.matchAll(PRIMITIVE_TOKEN_USE)) {
+    const token = match[1];
+    // Count only the newlines since the last match, so a large file stays fast.
+    for (; counted < match.index; counted++) if (content[counted] === "\n") lineNo++;
+    if (reported.has(`${lineNo} ${token}`)) continue;
+    reported.add(`${lineNo} ${token}`);
+    if (ALLOW_RAW.test(lines[lineNo - 1]) || ALLOW_RAW.test(lines[lineNo - 2] || "")) {
+      allowances.push({ rel, lineNo, value: `var(${token})` });
+      continue;
+    }
+    const advice = token.startsWith("--product-")
+      ? "use var(--theme-product-hue) instead, which your product theme sets"
+      : "use a semantic token from CONTRACT.md instead";
+    warn(
+      "PRIMITIVE_TOKEN",
+      rel,
+      lineNo,
+      `var(${token}) references a primitive palette token — ${advice}. This becomes an error in @tfrc/foundation 2.0.0.`
+    );
+  }
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const lineNo = i + 1;
@@ -466,22 +499,6 @@ for (const file of files) {
           rel,
           lineNo,
           `raw color value "${rawFound}" — every color must resolve through a named token from the design system's contract`
-        );
-      }
-    }
-
-    /* --- Check 6: primitive token use (DS-7) --- */
-    const primitiveMatch = line.match(PRIMITIVE_TOKEN_USE);
-    if (primitiveMatch) {
-      if (allowed) {
-        allowances.push({ rel, lineNo, value: primitiveMatch[0].trim() });
-      } else {
-        warn(
-          "PRIMITIVE_TOKEN",
-          rel,
-          lineNo,
-          `${primitiveMatch[0].trim()}…) references a primitive palette token — ` +
-          `use a semantic token from CONTRACT.md instead. This becomes an error in @tfrc/foundation 2.0.0.`
         );
       }
     }

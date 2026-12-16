@@ -175,6 +175,12 @@ It reports:
 | `RAW_VALUE` | A hex/`rgb()`/`oklch()` literal in your source | Use the token that means what you want. If none exists, open an issue on this repo — do not invent a local value. |
 | `VERSION_PIN` | A `@tfrc/*` dependency uses a range like `^1.0.0` | Pin it exactly, so your appearance never changes without a decision. |
 | `LAYER_ORDER` | An `@layer` statement lists `utilities` before `base`/`components` | Declare `@layer base, components, utilities;` — see "Cascade layers" above. |
+| `PRIMITIVE_TOKEN` | **Warning.** You used a palette ramp (`--ramp-*`) or a product hue such as `--product-capital` directly | For a ramp, use the semantic token that means what you want. For a product hue, use `--theme-product-hue`, which your product theme sets. |
+
+`PRIMITIVE_TOKEN` does not fail your build today: the exit code stays `0`. It becomes an error in
+`@tfrc/foundation` 2.0.0, so fix it before that upgrade. If you use no theme, or none fits, open an
+issue on this repo to ask for a token. Your own variables, such as `--product-card-gap`, are not
+affected.
 
 Exit codes: `0` compliant, `1` violations found, `2` usage error.
 

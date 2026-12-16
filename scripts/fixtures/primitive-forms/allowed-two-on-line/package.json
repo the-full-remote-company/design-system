@@ -1,0 +1,8 @@
+{
+  "name": "fixture-primitive-allowed-two-on-line",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@tfrc/product": "1.2.4"
+  }
+}
