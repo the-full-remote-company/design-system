@@ -10,10 +10,10 @@ same commit. This file drifting out of sync with reality is the single
 fastest way this repo becomes unmaintainable for the next agent.
 
 ```yaml
-repo_version: 1.3.4
-last_updated: 2026-12-16  # 1.3.4
+repo_version: 1.3.5
+last_updated: 2026-12-16  # 1.3.5
 status: All three packages are LIVE on npm at 1.1.0 (checked 2026-12-16).
-        Versions 1.3.1–1.3.4 of this repo are on master but NOT tagged or
+        Versions 1.3.1–1.3.5 of this repo are on master but NOT tagged or
         published. All three were published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
@@ -65,9 +65,10 @@ packages:                     # renamed 2026-08-08 by decisions/0008.md.
   "@tfrc/foundation": 1.2.1   # v1.3.4: MIXED_DIALECT detection gaps
                               # (specs/003 Amdt 1). v1.3.3: DS-2B comments in
   "@tfrc/marketing":  1.1.0   # meridian.css; DS-7 PRIMITIVE_TOKEN warning
-  "@tfrc/product":    1.2.2   # rule; DS-10 .dark placeholder removed.
+  "@tfrc/product":    1.2.3   # rule; DS-10 .dark placeholder removed.
                               # v1.1.1: DS-3/4. v1.1.0: cascade layers.
-                              # @tfrc/product 1.2.2 pins foundation 1.2.1.
+                              # @tfrc/product 1.2.3 pins foundation 1.2.1;
+                              # .table/.dialog withdrawn (specs/004 Amdt 1).
                               # Prior to this, all three were at 1.0.4,
                               # published via OIDC with Publishing access
                               # fully locked down (tokens disallowed at the

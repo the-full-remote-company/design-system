@@ -56,3 +56,16 @@ Tasks are ordered contract-first. Independent tasks are marked `[P]`.
 
 - [ ] **T025** Add Release 2 entry to `CHANGELOG.md`.
 - [ ] **T026** Update `STATE.md`: bump `@tfrc/product` to `1.2.0`; update last_updated.
+
+---
+
+# Amendment 1 — Withdraw the table and dialog components (2026-12-16)
+
+- [x] **T027** Delete the Table and Dialog blocks from `components.css`, and `--color-scrim` from
+  `tokens.css`.
+- [x] **T028** Confirm the diff of `packages/product/src` contains deletions only, and that no
+  reference to the removed names remains in shipped files or `CONSUMING.md`.
+- [x] **T029 [P]** Update the count and list in `README.md` and `package.json` to nine families.
+- [x] **T030 [P]** Update `CONSUMING.md` and the promotion record in `CONSUMERS.md`.
+- [x] **T031** Bump product to 1.2.3. Update `CHANGELOG.md` (1.3.5) and `STATE.md`.
+- [x] **T032** Run the three repo checks; each must exit 0.

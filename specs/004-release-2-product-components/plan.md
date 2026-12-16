@@ -264,3 +264,41 @@ utilities). Update the Tailwind v4 guidance accordingly.
 
 - [x] All Constitution Check boxes are either checked or N/A
 - [x] Phase 1 artifacts are concrete enough to derive tasks from
+
+---
+
+# Amendment 1 — Withdraw the table and dialog components (2026-12-16)
+
+**Input:** `spec.md`, Amendment 1. Supersedes the `.table`, `.dialog`, `--color-scrim` and
+promotion-table parts of DS-6 above. The `.field` extension stays.
+
+## Technical context
+
+- **Package touched:** `@tfrc/product`, 1.2.2 → **1.2.3**. The published version is 1.1.0, so no
+  consumer loses anything. Foundation stays at 1.2.1. The changelog entry is 1.3.5.
+- **Tokens:** removes `--color-scrim`. It is product-only, not in `CONTRACT.md`, and only
+  `.dialog::backdrop` uses it. `--color-surface-sunken` and `--pad-row` stay: the contract
+  requires the first, and rows use the second.
+
+## Constitution Check
+
+- [x] **Articles I, VII:** no new package; removes components that lack the required demand.
+- [x] **Articles III, IV:** contract check passes; no token in the contract changes.
+- [x] **Articles V, VI, VIII:** no reserved hue, cross-import or abstraction involved.
+
+No ADR: the token contract is unchanged and no ADR is reversed (`AGENTS.md` rule 7).
+
+## Changes
+
+```
+packages/product/src/components.css   ← delete the Table and Dialog blocks
+packages/product/src/tokens.css       ← delete --color-scrim
+packages/product/README.md            ← 11 → 9 component families
+packages/product/package.json         ← description, version 1.2.3
+CONSUMING.md                          ← stop naming .table as a kit class
+CONSUMERS.md                          ← Table and Modal: declined, 1 of 3 products
+CHANGELOG.md, STATE.md                ← same commit
+```
+
+**Verification:** the diff of `packages/product/src` contains deletions only, and the nine
+remaining families are counted from `components.css`.
