@@ -94,8 +94,12 @@ different files and can be done in any order.
 
 ## After the merge — owner
 
-- [ ] **T025** Tag the release, then confirm on npm that all three new versions are there and that both dialects
-  name foundation 1.2.3. **Open:** only the owner starts a release, and it needs the merge first.
+- [x] **T025** Tag the release, then confirm on npm that all three new versions are there and that both dialects
+  name foundation 1.2.3.
+  *Result:* the owner released v1.3.8 on 2026-12-17, and npm has all three versions. Installed from npm with npm
+  and Yarn 1, both dialects bring foundation 1.2.3 and the self-check passes. On the day of the release pnpm
+  still installed 1.1.0 unless the version was named, because it avoids very new packages. `CONSUMING.md` now says
+  so. T017 missed it, because the local registry gave the packages an old date.
 
 ## Order
 
