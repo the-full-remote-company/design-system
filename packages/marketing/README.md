@@ -23,5 +23,7 @@ belongs in `@tfrc/foundation` instead — see `decisions/0001.md`.
   different values (`CONTRACT.md` in the foundation package documents which
   names are required).
 - `src/components.css` — button, card, stats, CTA band.
+- `bin/tfrc-verify.js` — passes on to the checker in `@tfrc/foundation`, so
+  that a consumer of this package can run it. See `CONSUMING.md`.
 - `src/index.css` — entry point; import order is foundation → tokens →
   components.

@@ -10,10 +10,10 @@ same commit. This file drifting out of sync with reality is the single
 fastest way this repo becomes unmaintainable for the next agent.
 
 ```yaml
-repo_version: 1.3.7
-last_updated: 2026-12-17  # 1.3.7
+repo_version: 1.3.8
+last_updated: 2026-12-17  # 1.3.8
 status: All three packages are LIVE on npm at 1.1.0 (checked 2026-12-16).
-        Versions 1.3.1–1.3.7 of this repo are NOT tagged or
+        Versions 1.3.1–1.3.8 of this repo are NOT tagged or
         published. All three were published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
@@ -54,7 +54,8 @@ spec_driven_development:
                       003-release-1-mixed-dialect-and-bin,
                       004-release-2-product-components,
                       005-release-3-foundation-deprecations,
-                      006-spec-driven-development-tooling]
+                      006-spec-driven-development-tooling,
+                      007-release-readiness]
   spec_kit_version: 1.5.1   # generated files are committed; update them as
                              # .specify/README.md says. decisions/0011.md
   our_templates: .specify/templates/overrides/
@@ -65,16 +66,17 @@ spec_driven_development:
                              # and both checks: specs/006 T024
 
 packages:                     # renamed 2026-08-08 by decisions/0008.md.
-                              # Versions in this repo. Foundation and
-                              # product are ahead of npm, which serves
-                              # 1.1.0 of all three.
-  "@tfrc/foundation": 1.2.2   # v1.3.6: PRIMITIVE_TOKEN completed
+                              # Versions in this repo. All three are ahead
+                              # of npm, which serves 1.1.0 of each. Both
+                              # dialects at 1.1.0 there name foundation 1.0.0
+                              # (specs/007, decisions/0012.md).
+  "@tfrc/foundation": 1.2.3   # v1.3.6: PRIMITIVE_TOKEN completed
                               # (specs/005 Amdt 1). v1.3.4: MIXED_DIALECT detection gaps
                               # (specs/003 Amdt 1). v1.3.3: DS-2B comments in
-  "@tfrc/marketing":  1.1.0   # meridian.css; DS-7 PRIMITIVE_TOKEN warning
-  "@tfrc/product":    1.2.4   # rule; DS-10 .dark placeholder removed.
+  "@tfrc/marketing":  1.2.0   # meridian.css; DS-7 PRIMITIVE_TOKEN warning
+  "@tfrc/product":    1.2.5   # rule; DS-10 .dark placeholder removed.
                               # v1.1.1: DS-3/4. v1.1.0: cascade layers.
-                              # @tfrc/product 1.2.4 pins foundation 1.2.2;
+                              # Both dialects pin foundation 1.2.3;
                               # .table/.dialog withdrawn (specs/004 Amdt 1).
                               # Prior to this, all three were at 1.0.4,
                               # published via OIDC with Publishing access
@@ -84,6 +86,12 @@ packages:                     # renamed 2026-08-08 by decisions/0008.md.
                               # if it's been a while. Old names were never
                               # published, so 1.0.0 under the new names was
                               # a first release, not a successor.
+
+release_check:                  # would a release reach its consumers?
+  tool: scripts/check-release.js            # in npm run verify and CI.
+                                            # --published asks npm, and runs in
+                                            # publish.yml before publishing
+  self_test: scripts/test-check-release.js
 
 publishing:
   registry: https://registry.npmjs.org   # public. decisions/0009.md
@@ -128,9 +136,10 @@ publishing:
 consumer_verification:          # the half of governance that runs OUTSIDE
                                 # this repo. decisions/0009.md, specs/002.
   tool: packages/foundation/bin/tfrc-verify.js   # bin name: tfrc-verify
-  invoked_by_consumers_as: "npx tfrc-verify"  # foundation exports expose
-                                              # ./bin/tfrc-verify; product 1.2.0+
-                                              # ships a shim (both unpublished)
+  invoked_by_consumers_as: "verify:design"   # a script in their package.json.
+                                              # Never npx: decisions/0012.md.
+                                              # Both dialects ship the command
+                                              # (from 1.2.5 and 1.2.0)
   self_test: scripts/test-verify-consumer.js     # runs in CI
   fixtures: scripts/fixtures/consumer-*          # one per violation code;
                                                  # most deliberately broken

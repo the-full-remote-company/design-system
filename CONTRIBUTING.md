@@ -78,8 +78,14 @@ That is the safety net; it is not a licence to be careless with a major
 bump, because a product that cannot afford to upgrade is a product stuck on
 an old version of the language.
 
+A consumer only receives `@tfrc/foundation` through a dialect. So every
+foundation release also raises both dialects and their pin.
+`scripts/check-release.js` fails if a dialect is left behind.
+
 To release: bump the versions in `packages/*/package.json`, update
-`CHANGELOG.md` and `STATE.md` in the same commit, then push a `v*` tag.
+`CHANGELOG.md` and `STATE.md` in the same commit. Once that is on `master`, run
+`node scripts/check-release.js --published`. It asks npm whether a package
+changed without a new version, which would be skipped. Then push a `v*` tag.
 `.github/workflows/publish.yml` re-runs every package check before publishing —
 a tag is not a licence to skip the gate — and publishes `@tfrc/foundation`
 first, since both dialects depend on an exact version of it.

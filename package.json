@@ -15,6 +15,8 @@
     "test:verify-consumer": "node scripts/test-verify-consumer.js",
     "check:process": "node scripts/check-process.js",
     "test:check-process": "node scripts/test-check-process.js",
-    "verify": "npm run check:contract && npm run lint:boundaries && npm run test:verify-consumer && npm run test:check-process"
+    "check:release": "node scripts/check-release.js",
+    "test:check-release": "node scripts/test-check-release.js",
+    "verify": "npm run check:contract && npm run lint:boundaries && npm run test:verify-consumer && npm run test:check-process && npm run check:release && npm run test:check-release"
   }
 }

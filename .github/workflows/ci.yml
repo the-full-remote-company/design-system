@@ -24,8 +24,12 @@ jobs:
       # The same for the process check, which process.yml runs on pull requests.
       - name: Test the process check
         run: node scripts/test-check-process.js
+      - name: Check that a release would reach its consumers
+        run: node scripts/check-release.js
+      - name: Test the release check
+        run: node scripts/test-check-release.js
       # The tool consumers actually run, exercised against this repo's own
       # compliant fixture — catches a syntax error or a crash in the bin
-      # before a product repo hits it via npx.
+      # before a consumer hits it.
       - name: Smoke-test tfrc-verify
         run: node packages/foundation/bin/tfrc-verify.js --dir scripts/fixtures/consumer-clean

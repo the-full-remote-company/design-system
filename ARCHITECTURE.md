@@ -110,15 +110,16 @@ Article VIII. See `decisions/0007.md`.
 
 ## Governance
 
-Three dependency-free scripts, all run in CI:
+Dependency-free scripts, all run in CI:
 
 | Script | Enforces | Runs where |
 |---|---|---|
 | `scripts/check-contract.js` | every dialect defines every contract token | this repo |
 | `scripts/lint-boundaries.js` | the two dialects never import each other | this repo |
-| `packages/foundation/bin/tfrc-verify.js` | one dialect, pinned version, no raw values, reserved colors respected | **a consumer's repo**, via `npx tfrc-verify` |
+| `scripts/check-release.js` | a release reaches its consumers: pins, commands and guides agree | this repo |
+| `packages/foundation/bin/tfrc-verify.js` | one dialect, pinned version, no raw values, reserved colors respected | **a consumer's repo**, via a `verify:design` script |
 
-The third exists because the first two cannot see a consumer's source, and
+The last exists because the others cannot see a consumer's source, and
 Article II requires that a mechanically-checkable rule actually be checked
 somewhere. `scripts/test-verify-consumer.js` proves it fails when it should.
 

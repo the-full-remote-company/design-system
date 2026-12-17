@@ -1,6 +1,6 @@
 # ADR 0009: Publish to the public npm registry; ship a consumer-side checker
 
-**Status:** Accepted
+**Status:** Accepted. How consumers run the checker is superseded by 0012; the rest stands.
 **Date:** 2026-08-08
 
 Implements `decisions/0007-products-consume-published-packages.md`, which

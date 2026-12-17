@@ -52,9 +52,9 @@ with `/speckit-specify` in Claude Code and go through
 
 | Package | What it's for | Version |
 |---|---|---|
-| `@tfrc/foundation` | Color ramps, spacing base, reset, the token contract, and `tfrc-verify` | 1.2.2 |
-| `@tfrc/marketing` | The marketing dialect — corporate site, campaigns, careers | 1.1.0 |
-| `@tfrc/product` | The product dialect. Every product themes over this; none forks it. | 1.2.4 |
+| `@tfrc/foundation` | Color ramps, spacing base, reset, the token contract, and `tfrc-verify` | 1.2.3 |
+| `@tfrc/marketing` | The marketing dialect — corporate site, campaigns, careers | 1.2.0 |
+| `@tfrc/product` | The product dialect. Every product themes over this; none forks it. | 1.2.5 |
 
 All three are MIT-licensed and published to the public npm registry under
 the `@tfrc` scope (`decisions/0009.md`). The versions above are the ones in
@@ -67,10 +67,12 @@ node scripts/check-contract.js        # every dialect satisfies the token contra
 node scripts/lint-boundaries.js       # the two dialects never import each other
 node scripts/test-verify-consumer.js  # tfrc-verify still rejects what it claims to
 node scripts/test-check-process.js    # the process check still rejects what it claims to
+node scripts/check-release.js         # a release would reach its consumers
+node scripts/test-check-release.js    # the release check still rejects what it claims to
 ```
 
 All of them are dependency-free Node — they run without `npm install`. To
-check a *consumer* repo instead, run `npx tfrc-verify` inside it.
+check a *consumer* repo instead, see "Verify your repo" in `CONSUMING.md`.
 
 ## The rules that matter most
 
