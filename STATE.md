@@ -12,9 +12,10 @@ fastest way this repo becomes unmaintainable for the next agent.
 ```yaml
 repo_version: 1.3.8
 last_updated: 2026-12-17  # 1.3.8
-status: All three packages are LIVE on npm at 1.1.0 (checked 2026-12-16).
-        Versions 1.3.1–1.3.8 of this repo are NOT tagged or
-        published. All three were published via trusted
+status: All three packages are LIVE on npm at the versions listed under
+        `packages:` below, released with v1.3.8 (checked 2026-12-17).
+        Versions 1.3.1–1.3.7 of this repo were never tagged; 1.3.8
+        includes them. All three were published via trusted
         publishing (OIDC) exclusively — proven, not assumed: v1.2.6
         published 1.0.3 with NO npm token existing anywhere (GitHub secret
         deleted, npm-side token revoked), and v1.2.7 confirms the fully
@@ -66,10 +67,10 @@ spec_driven_development:
                              # and both checks: specs/006 T024
 
 packages:                     # renamed 2026-08-08 by decisions/0008.md.
-                              # Versions in this repo. All three are ahead
-                              # of npm, which serves 1.1.0 of each. Both
-                              # dialects at 1.1.0 there name foundation 1.0.0
-                              # (specs/007, decisions/0012.md).
+                              # Versions in this repo, the same as on npm.
+                              # Both dialects at 1.1.0 there name foundation
+                              # 1.0.0; do not use them (specs/007,
+                              # decisions/0012.md).
   "@tfrc/foundation": 1.2.3   # v1.3.6: PRIMITIVE_TOKEN completed
                               # (specs/005 Amdt 1). v1.3.4: MIXED_DIALECT detection gaps
                               # (specs/003 Amdt 1). v1.3.3: DS-2B comments in
@@ -104,8 +105,8 @@ publishing:
   license: MIT                            # LICENSE at repo root
   private: false                          # all three, as of 1.2.0
   published_yet: true                     # confirmed on the registry,
-                                          # all three at 1.1.0 via OIDC,
-                                          # 2026-09-01 (v1.3.0 tag).
+                                          # latest release via OIDC,
+                                          # 2026-12-17 (v1.3.8 tag).
   auth: OIDC only (trusted publishing)    # T028 complete. No NPM_TOKEN
                                           # exists on GitHub OR npmjs.com —
                                           # both revoked. Each package's

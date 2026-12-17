@@ -51,6 +51,13 @@ pnpm add @tfrc/marketing --save-exact
 yarn add @tfrc/marketing --exact
 ```
 
+**With pnpm, on the day of a release:** current pnpm versions avoid packages
+that were published less than a day ago, and install the previous version
+without saying so. Check the version in your `package.json`. If it is not the
+latest one in `CHANGELOG.md`, wait a day, or name the version:
+`pnpm add @tfrc/marketing@<version> --save-exact`. The same applies to
+`@tfrc/product`.
+
 ```css
 /* src/styles.css — your one entry point */
 @import "@tfrc/marketing";
