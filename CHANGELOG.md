@@ -4,6 +4,51 @@ All notable changes to this repo. Each package also carries its own
 version in `package.json` and in `STATE.md`; this file is the human-
 readable narrative across all of them.
 
+## 1.3.8 — 2026-12-17
+
+Makes a release reach the people who install it (`specs/007`, `decisions/0012.md`). Not a breaking
+change, but **marketing pages can look slightly different after upgrading**: see below.
+
+Both dialects at 1.1.0 on npm name foundation 1.0.0, so the layered reset announced in 1.3.0 never
+arrived with them.
+
+### `@tfrc/marketing` 1.2.0
+
+- **Fixed** the pin: foundation `1.2.3` instead of `1.0.0`.
+- **Added** the `tfrc-verify` command. Before, it was missing with package managers that only offer the
+  commands of packages you installed yourself, such as pnpm.
+
+**When you upgrade**, from either dialect at 1.1.0:
+
+- Your own base styles in a later cascade layer now win over our reset. This concerns the page margin,
+  `box-sizing`, font smoothing, text size adjustment and the focus outline. If you had such a style and it
+  had no effect, it has one now.
+- With reduced motion switched on, our rule now also wins over your own `!important` animation and
+  transition times. It is an accessibility floor.
+- `tfrc-verify` can report more: `LAYER_ORDER`, `PRIMITIVE_TOKEN` (a warning) and more ways of loading the
+  other dialect as `MIXED_DIALECT`. It no longer reports a mere mention of the other dialect.
+
+### `@tfrc/product` 1.2.5
+
+- **Changed** the pin to foundation `1.2.3`. No other changes since 1.2.4. The notes under "When you upgrade"
+  apply to product consumers too.
+
+### `@tfrc/foundation` 1.2.3
+
+- **Changed** the help text of `tfrc-verify`: run it from a script in your `package.json`, not through `npx`.
+  What it checks is unchanged.
+
+### This repo
+
+- **Fixed** `CONSUMING.md`: it told people to install 1.0.1. It now names no version, and describes one safe
+  way to run `tfrc-verify`. **If you run `npx tfrc-verify`, change it to the `verify:design` script:** when the
+  package is not installed, `npx` can download and run a stranger's package of that name.
+- **Added** `scripts/check-release.js`, which fails on an outdated pin, a missing command, or an outdated version
+  or unsafe command in a guide. Before publishing, it also stops a release in which a package changed without a
+  new version.
+
+---
+
 ## 1.3.7 — 2026-12-17
 
 How this repo is worked on (`specs/006`, `decisions/0011.md`). No package changes, and nothing

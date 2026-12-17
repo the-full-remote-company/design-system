@@ -6,8 +6,8 @@ which is why the consumer-side checker lives here rather than in a fourth
 package (`decisions/0009.md`).
 
 Contains:
-- `bin/tfrc-verify.js` — the check a *consumer* runs on itself, via
-  `npx tfrc-verify`. Enforces one-dialect-only, pinned versions, no raw
+- `bin/tfrc-verify.js` — the check a *consumer* runs on itself, from
+  a script in its `package.json`. Both dialects ship the command. Enforces one-dialect-only, pinned versions, no raw
   color values, and the reserved gain/loss colors, in repositories this one
   cannot see. Tested by `scripts/test-verify-consumer.js`.
 - `src/palettes/meridian.css` — the active v1 palette (raw ramps only)

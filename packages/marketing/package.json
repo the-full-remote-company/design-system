@@ -1,6 +1,6 @@
 {
   "name": "@tfrc/marketing",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "MIT",
   "description": "The marketing dialect of the visual language — corporate site, campaigns, careers. Expressive, desktop-first, ~14 components. Never imports from @tfrc/product.",
   "keywords": ["design-system", "design-tokens", "css", "tailwind", "marketing"],
@@ -15,9 +15,12 @@
   "exports": {
     ".": "./src/index.css"
   },
-  "files": ["src", "README.md"],
+  "bin": {
+    "tfrc-verify": "bin/tfrc-verify.js"
+  },
+  "files": ["src", "bin", "README.md"],
   "dependencies": {
-    "@tfrc/foundation": "1.0.0"
+    "@tfrc/foundation": "1.2.3"
   },
   "publishConfig": {
     "access": "public",

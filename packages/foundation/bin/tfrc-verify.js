@@ -5,7 +5,10 @@
  * Ships with @tfrc/foundation so that a product repo, which this design
  * system's maintainers cannot see, can check itself:
  *
- *   npx tfrc-verify
+ *   "scripts": { "verify:design": "tfrc-verify" }   in its package.json
+ *
+ * Never through npx: when this package is not installed, npx downloads
+ * whatever public package has that name (decisions/0012.md).
  *
  * Why this exists: once the packages are installed from a registry
  * (decisions/0007.md), nothing inside the design-system repo can stop a
@@ -18,8 +21,8 @@
  * specs/002-product-consumption-contract/ for the requirements this
  * implements (FR-002, FR-006, FR-007, FR-008).
  *
- * Dependency-free by design: it must run via `npx` in a repo that has
- * installed nothing but this package.
+ * Dependency-free by design: it must run in a repo that has installed
+ * nothing but a dialect.
  *
  * Exit codes: 0 = compliant, 1 = violation(s) found, 2 = usage error.
  *
@@ -95,7 +98,9 @@ if (args.includes("--help") || args.includes("-h")) {
     [
       "tfrc-verify — verify a consumer repo against The Full Remote Company design system",
       "",
-      "Usage: npx tfrc-verify [--dir <path>] [--quiet]",
+      "Usage: tfrc-verify [--dir <path>] [--quiet]",
+      "",
+      "Run it from a script in your package.json: \"verify:design\": \"tfrc-verify\"",
       "",
       "  --dir <path>   directory to verify (default: current working directory)",
       "  --quiet        print only violations and the summary line",

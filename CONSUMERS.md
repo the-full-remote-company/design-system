@@ -2,7 +2,7 @@
 
 Every codebase outside this repo that adopts the visual language, which
 dialect it uses, the exact version it is pinned to, and whether it runs
-`npx tfrc-verify` in its own CI.
+`tfrc-verify` in its own CI.
 
 This file exists so a maintainer can answer "what breaks if I change this?"
 by reading, not by asking around (`specs/002` FR-009). It is maintained by
@@ -59,5 +59,5 @@ reading and withdrawn before any release. Reconsider either when a third product
 
 1. Read `CONSUMING.md`.
 2. Install exactly one dialect, at an exact version.
-3. Add `npx tfrc-verify` to your CI.
+3. Add the `verify:design` script from `CONSUMING.md`, and run it in your CI.
 4. Add a row above, in the same PR that adds the dependency.

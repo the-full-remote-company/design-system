@@ -42,8 +42,13 @@ for why, including the honest cost: a publish step now sits between
 
 ## Setting up a marketing consumer
 
+Use the line for your package manager. It installs the newest version and pins
+it exactly:
+
 ```bash
-npm install @tfrc/marketing@1.0.1 --save-exact
+npm install @tfrc/marketing --save-exact
+pnpm add @tfrc/marketing --save-exact
+yarn add @tfrc/marketing --exact
 ```
 
 ```css
@@ -62,7 +67,9 @@ npm install @tfrc/marketing@1.0.1 --save-exact
 ## Setting up a product consumer
 
 ```bash
-npm install @tfrc/product@1.0.1 --save-exact
+npm install @tfrc/product --save-exact
+pnpm add @tfrc/product --save-exact
+yarn add @tfrc/product --exact
 ```
 
 ```css
@@ -139,28 +146,41 @@ backwards so `utilities` appears before `base` or `components`.
 
 ## Verify your repo, in your repo
 
-Run from your repo root, passing `--dir` if your package.json is not at
-the root. Use the command that matches your package manager and project
-layout — the tool ships as a bin in `@tfrc/product`, so `exec`/`workspace`
-commands resolve it from your installed `node_modules`:
+Both dialects bring a command, `tfrc-verify`. Add it as a script to the
+`package.json` that installs the dialect:
+
+```json
+{
+  "scripts": {
+    "verify:design": "tfrc-verify"
+  }
+}
+```
+
+Then run it with your package manager:
 
 ```bash
-# npm (from repo root, or any directory)
-npx tfrc-verify --dir <repo-root>
-
-# pnpm (from a workspace package that depends on @tfrc/product)
-pnpm --filter <package-name> exec tfrc-verify --dir <repo-root>
-
-# yarn (from a workspace package that depends on @tfrc/product)
-yarn workspace <package-name> tfrc-verify --dir <repo-root>
+npm run verify:design
+pnpm run verify:design
+yarn run verify:design
 ```
+
+In a repository with several packages, put the script in the package that
+installs the dialect and run it there. The tool checks the folder of that
+`package.json`, also when you start it from a subfolder. Use
+`"tfrc-verify --dir <path>"` to check another folder.
 
 Wire it into your CI as a required check:
 
 ```yaml
-# .github/workflows/ci.yml in YOUR repo
-- run: npx tfrc-verify --dir .
+# .github/workflows/ci.yml in YOUR repo, after the install step
+- run: npm run verify:design
 ```
+
+**Do not run it through `npx`, `npm exec` or `dlx`.** If the package is not
+installed, they download whatever the public registry has under that name and
+run it. We do not own that name, so it could be a stranger's code
+(`decisions/0012.md`). The script fails with "command not found" instead.
 
 It reports:
 
